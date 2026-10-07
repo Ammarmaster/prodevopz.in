@@ -46,8 +46,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://prodevopz.jobsio.in/team/saad-mulla-ceo-of-prodevopz.jpg",
-        width: 800,
-        height: 1000,
+        width: 768,
+        height: 1024,
         alt: "Saad Mulla, CEO of ProDevOpz",
       },
     ],
