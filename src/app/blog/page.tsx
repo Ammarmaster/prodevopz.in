@@ -1,6 +1,25 @@
 import { db } from "@/lib/db";
 import Link from "next/link";
 import { Clock, Calendar, ArrowRight, BookOpen } from "lucide-react";
+import type { Metadata } from "next";
+import { ogImage } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "Engineering Blog: AI, Web, Mobile & Cloud",
+  description:
+    "Articles from ProDevOpz engineers on building web apps, mobile apps, AI features, DevOps and products like Bilkit, S1Pro and SQLite Studio.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "ProDevOpz Engineering Blog",
+    description: "Articles from ProDevOpz engineers on web, mobile, AI and cloud.",
+    url: "https://prodevopz.jobsio.in/blog",
+    siteName: "ProDevOpz",
+    locale: "en_IN",
+    type: "website",
+    images: [ogImage("Engineering Blog", "Web · Mobile · AI · Cloud")],
+  },
+  twitter: { card: "summary_large_image", images: [ogImage("Engineering Blog", "Web · Mobile · AI · Cloud").url] },
+};
 
 export default async function BlogPage() {
   let blogs: any[] = [];

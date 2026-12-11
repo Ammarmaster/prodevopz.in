@@ -1,5 +1,25 @@
 import ProjectEstimator from "@/components/ProjectEstimator";
 import { CircleDollarSign, Check, Info } from "lucide-react";
+import type { Metadata } from "next";
+import { ogImage } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "Pricing: Software, App & Website Development Cost in India",
+  description:
+    "How much does an app, website or custom software cost? ProDevOpz pricing tiers from ₹80,000 MVPs to enterprise builds, plus an instant project cost estimator. Fixed written quotes.",
+  keywords: ["app development cost India", "website development cost", "software development pricing", "MVP cost", "ProDevOpz pricing", "project cost estimator"],
+  alternates: { canonical: "/pricing" },
+  openGraph: {
+    title: "ProDevOpz Pricing & Project Cost Estimator",
+    description: "Pricing tiers and an instant cost estimator for web, mobile, AI and ERP projects.",
+    url: "https://prodevopz.jobsio.in/pricing",
+    siteName: "ProDevOpz",
+    locale: "en_IN",
+    type: "website",
+    images: [ogImage("Price your project in 60 seconds", "Pricing & cost estimator")],
+  },
+  twitter: { card: "summary_large_image", images: [ogImage("Price your project in 60 seconds", "Pricing & cost estimator").url] },
+};
 
 export default function Pricing() {
   const tiers = [

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free Internships for Students in India with Certificate & LOR | ProDevOpz",
+  title: "Free Internships for Students in India with Certificate & LOR",
   description:
     "Apply for free online technical internships in India at ProDevOpz. Remote project-based tracks in Web Development, Full Stack, AI/ML, Cloud DevOps, Android & Cyber Security for BCA, BTech, BE & MCA students. Earn verified MSME & ISO certificates, LOR & Offer Letter.",
   alternates: {

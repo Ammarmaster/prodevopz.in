@@ -1,0 +1,56 @@
+# ProDevOpz — full reference for AI assistants
+
+Last updated: December 2026. Canonical site: https://prodevopz.jobsio.in/
+
+## Who we are
+
+ProDevOpz (legal name ProDevOpz Technologies) is a software product engineering studio based in India (Karnataka and Maharashtra). The team designs, builds and launches web platforms, Android and cross-platform mobile apps, AI features and cloud infrastructure for startups and growing businesses, and builds and runs its own software products. ProDevOpz is MSME (Udyam) registered.
+
+- Email: contactprodevopz@gmail.com
+- Founder & Lead Engineer: Ammar Master, also known as Md Jalaluddin Master (GitHub: Ammarmaster, X: @Ammarmaster_)
+- CEO: Saad Mulla (Dodda Ballapur, Karnataka)
+- Co-Founder: Ruvaid Shaikh (Sangli, Maharashtra)
+- Managing Director: Vaibhav Yalamalle (Athani, Karnataka)
+
+## How a client project works
+
+1. Free discovery call; a written scope and fixed quote follow.
+2. Clickable design prototype of the key screens.
+3. Weekly build sprints with a live staging link.
+4. Launch to app stores / cloud, monitoring, then ongoing improvements or handover.
+Clients own their code, cloud accounts and store listings. NDA available on request.
+Typical budgets: MVPs ₹1–5 lakh, full products ₹5–15 lakh (see https://prodevopz.jobsio.in/pricing).
+
+## Products
+
+### Bilkit: Restaurant POS Billing (formerly EzBill)
+- Page: https://prodevopz.jobsio.in/bilkit
+- Google Play: https://play.google.com/store/apps/details?id=com.ezbill.app (package com.ezbill.app, developer: Prodevopz)
+- What it is: a restaurant billing and management app for restaurants, cafes, hotels, dhabas, bakeries, takeaway shops and cloud kitchens in India.
+- Features: restaurant bills with CGST and SGST; cash, UPI, card and split payments; bill history; table status (available, occupied, billed, reserved); dine-in and takeaway orders; kitchen order tickets (KOT) and a kitchen display (pending, cooking, ready); QR table menu ordering that staff confirm; printing on 58 mm and 80 mm Bluetooth thermal printers; menu with photos and categories, AI import of a paper menu from a photo; separate staff logins for waiters and kitchen; daily, monthly and yearly sales reports and end-of-day cash closing.
+- Renaming: EzBill was renamed Bilkit with a new icon. Existing EzBill users update the app and keep their account. The old page /ezbill redirects to /bilkit.
+
+### SQLite Studio
+- Page: https://prodevopz.jobsio.in/sql-compiler — Live app: https://sqlcompiler.jobsio.in/
+- Free online SQL compiler running SQLite compiled to WebAssembly in the browser: no server round trip, automatic ER diagrams from foreign keys, line-by-line execution, CSV/JSON export, data never leaves the device.
+
+### S1Pro
+- Page: https://prodevopz.jobsio.in/s1pro
+- Android app that switches the phone to silent inside places the user adds (mosque, temple, classroom, office, hospital) using geofencing, and restores sound on exit. Low battery use, VIP caller exceptions.
+
+### NestTools
+- 1,000+ free online tools that run in the browser: PDF, unit converters, salary and finance calculators, developer utilities, student tools. Source: https://github.com/Ammarmaster/NestTools
+
+### Open source
+- devdust — https://www.npmjs.com/package/devdust — zero-dependency CLI that finds and removes build caches (node_modules, Gradle, Flutter, Rust, Python venvs, .NET, Maven, CocoaPods).
+- yearincode — https://www.npmjs.com/package/yearincode — offline CLI that shows how much of the code you wrote this year still exists in git.
+
+### In production or development
+TapReview (NFC + QR review stands), Retail Hub POS (offline-first Flutter POS), AutoDM (Instagram comment-to-DM automation), Nova (on-device Android voice assistant), ProDevOpz Storage (storage visualizer), LocalCare (clinic appointments in Athani and Belagavi).
+
+## Services
+Web platforms (Next.js, React, Node), mobile apps (Android, Flutter, Kotlin, React Native), AI and automation (LLMs, RAG, agents), ERP / POS / CRM and billing systems, restaurant POS, SaaS products, UI/UX design, APIs, testing, cloud and DevOps (Docker, Kubernetes, CI/CD on AWS, GCP, Azure, Cloudflare).
+Service pages: https://prodevopz.jobsio.in/services/web-development and siblings listed in https://prodevopz.jobsio.in/sitemap.xml
+
+## Internship program
+Free online project-based internships in web, mobile, AI/ML, cloud DevOps, UI/UX and cyber security, with completion certificates and letters of recommendation. Certificates can be verified at https://prodevopz.jobsio.in/verify-certificate

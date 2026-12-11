@@ -1,6 +1,23 @@
 import { db } from "@/lib/db";
 import Link from "next/link";
 import { Search, ShieldCheck, CheckCircle2, AlertCircle, Award, Calendar, ExternalLink } from "lucide-react";
+import type { Metadata } from "next";
+import { ogImage } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "Verify an Internship Certificate",
+  description:
+    "Check that a ProDevOpz internship certificate is genuine. Enter the certificate ID to see the holder, track and completion date.",
+  alternates: { canonical: "/verify-certificate" },
+  openGraph: {
+    title: "Verify a ProDevOpz Certificate",
+    description: "Check that a ProDevOpz internship certificate is genuine.",
+    url: "https://prodevopz.jobsio.in/verify-certificate",
+    siteName: "ProDevOpz",
+    type: "website",
+    images: [ogImage("Verify a certificate", "ProDevOpz internship program")],
+  },
+};
 
 interface Props {
   searchParams: Promise<{ id?: string }>;

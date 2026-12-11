@@ -1,163 +1,125 @@
 import Link from "next/link";
-import { Cpu, Mail, Globe, Shield, Award } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Mail, Award, ShieldCheck } from "lucide-react";
+import PlayBadge from "@/components/site/PlayBadge";
+import { BILKIT_PLAY_URL } from "@/lib/works";
+
+const cols = [
+  {
+    h: "Services",
+    items: [
+      { n: "Web platforms", h: "/services/web-development" },
+      { n: "Mobile apps", h: "/services/mobile-development" },
+      { n: "AI & automation", h: "/services/ai-development" },
+      { n: "ERP, POS & CRM", h: "/services/erp-crm-systems" },
+      { n: "Cloud & DevOps", h: "/services/cloud-services" },
+      { n: "SaaS products", h: "/services/saas-development" },
+      { n: "UI/UX design", h: "/services/ui-ux-design" },
+    ],
+  },
+  {
+    h: "Products",
+    items: [
+      { n: "Bilkit POS", h: "/bilkit" },
+      { n: "SQLite Studio", h: "/sql-compiler" },
+      { n: "S1Pro", h: "/s1pro" },
+      { n: "All work", h: "/portfolio" },
+      { n: "Pricing estimate", h: "/pricing" },
+    ],
+  },
+  {
+    h: "Company",
+    items: [
+      { n: "About", h: "/about" },
+      { n: "Leadership", h: "/leadership" },
+      { n: "Founder: Ammar Master", h: "/founder/ammar-master" },
+      { n: "Founder: Jalaluddin Master", h: "/founder/jalaluddin-master" },
+      { n: "Blog", h: "/blog" },
+      { n: "Careers", h: "/careers" },
+    ],
+  },
+  {
+    h: "Programs",
+    items: [
+      { n: "Internship program", h: "/internship" },
+      { n: "Verify a certificate", h: "/verify-certificate" },
+      { n: "Client hub", h: "/client" },
+    ],
+  },
+];
+
+const socials = [
+  { n: "LinkedIn", h: "https://linkedin.com/company/prodevopz" },
+  { n: "Instagram", h: "https://instagram.com/prodevopz.in" },
+  { n: "X", h: "https://x.com/Ammarmaster_" },
+  { n: "GitHub", h: "https://github.com/Ammarmaster" },
+];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
-  const services = [
-    { name: "EzBill Billing Software", href: "/ezbill" },
-    { name: "SQLite Studio (SQL Compiler)", href: "/sql-compiler" },
-    { name: "AI Development", href: "/services/ai-development" },
-    { name: "Mobile App Development", href: "/services/mobile-development" },
-    { name: "Web App Development", href: "/services/web-development" },
-    { name: "Cloud Infrastructure & DevOps", href: "/services/cloud-services" },
-    { name: "Enterprise ERP & CRM Systems", href: "/services/erp-crm-systems" },
-    { name: "Cyber Security & Audits", href: "/services/cyber-security" },
-  ];
-
-  const companyLinks = [
-    { name: "About Story", href: "/about" },
-    { name: "Founder Profile (Ammar Master)", href: "/founder/ammar-master" },
-    { name: "Founder Profile (Jalaluddin Master)", href: "/founder/jalaluddin-master" },
-    { name: "Leadership Team", href: "/leadership" },
-    { name: "EzBill Product", href: "/ezbill" },
-    { name: "S1Pro Product", href: "/s1pro" },
-    { name: "SQLite Studio Product", href: "/sql-compiler" },
-    { name: "Project Portfolio", href: "/portfolio" },
-    { name: "Pricing Estimate", href: "/pricing" },
-    { name: "Tech Blog", href: "/blog" },
-    { name: "Careers", href: "/careers" },
-    { name: "Internship Program", href: "/internship" },
-    { name: "Verify Certificate", href: "/verify-certificate" },
-  ];
-
+  const year = new Date().getFullYear();
   return (
-    <footer className="w-full bg-[#050505] border-t border-white/[0.05] pt-16 pb-8 px-4 md:px-8 mt-auto relative z-10 text-left">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-        {/* Brand & Certifications */}
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-accent-orange to-accent-purple flex items-center justify-center">
-              <Cpu className="w-4.5 h-4.5 text-white" />
+    <footer className="relative z-10 mt-auto border-t border-white/[0.06] bg-[#050507] overflow-hidden">
+      <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-accent-orange/60 to-transparent" />
+      <div className="max-w-7xl mx-auto px-5 md:px-8 pt-20 pb-10">
+        <div className="grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-4 flex flex-col gap-6">
+            <Link href="/" className="flex items-center gap-2.5">
+              <Image src="/logo.jpg" alt="ProDevOpz logo" width={36} height={36} className="w-9 h-9 rounded-lg bg-black ring-1 ring-white/10" />
+              <span className="font-display text-xl font-semibold text-white tracking-tight">ProDevOpz</span>
+            </Link>
+            <p className="text-white/55 leading-relaxed max-w-sm">
+              We design, build and ship software products for startups and growing businesses. Web, mobile, AI and the cloud behind them.
+            </p>
+            <a href="mailto:contactprodevopz@gmail.com" className="inline-flex items-center gap-2 text-white hover:text-accent-orange transition-colors w-fit">
+              <Mail className="w-4 h-4" /> contactprodevopz@gmail.com
+            </a>
+            <div className="flex items-center gap-3">
+              <PlayBadge href={BILKIT_PLAY_URL} size="sm" />
+              <span className="text-xs text-white/45 leading-tight">Bilkit Restaurant POS<br />on Google Play</span>
             </div>
-            <span className="font-display font-bold text-lg tracking-tight text-white">
-              ProDevOpz
-            </span>
+            <div className="flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs text-white/70 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]">
+                <Award className="w-3.5 h-3.5 text-accent-orange" /> MSME (Udyam) registered
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs text-white/70 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]">
+                <ShieldCheck className="w-3.5 h-3.5 text-accent-purple" /> ISO 9001:2015 aligned
+              </span>
+            </div>
           </div>
-          <p className="text-xs text-foreground/60 leading-relaxed max-w-xs">
-            Building Intelligent Software for the Future. Transforming complex ideas into production-ready digital products and software solutions like EzBill.
+
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
+            {cols.map((c) => (
+              <div key={c.h}>
+                <p className="eyebrow mb-4">{c.h}</p>
+                <ul className="flex flex-col gap-2.5">
+                  {c.items.map((i) => (
+                    <li key={i.h}>
+                      <Link href={i.h} className="text-sm text-white/60 hover:text-white transition-colors">
+                        {i.n}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-20 select-none pointer-events-none" aria-hidden>
+          <p className="font-display font-semibold tracking-[-0.06em] leading-[0.8] text-[22vw] lg:text-[16.5rem] bg-gradient-to-b from-white/[0.10] to-transparent bg-clip-text text-transparent text-center">
+            ProDevOpz
           </p>
-          <div className="flex flex-col gap-2 mt-2">
-            <div className="flex items-center gap-2 text-xs text-foreground/80">
-              <Award className="w-4 h-4 text-accent-orange" />
-              <span>Registered MSME Enterprise</span>
-            </div>
-            <div className="flex items-center gap-2 text-xs text-foreground/80">
-              <Shield className="w-4 h-4 text-accent-purple" />
-              <span>ISO 9001:2015 Standards Compliant</span>
-            </div>
-          </div>
         </div>
 
-        {/* Services */}
-        <div>
-          <h4 className="font-display text-sm font-semibold text-white tracking-wider uppercase mb-4">
-            Services &amp; Products
-          </h4>
-          <ul className="flex flex-col gap-2.5">
-            {services.map((item) => (
-              <li key={item.name}>
-                <Link
-                  href={item.href}
-                  className="text-xs text-foreground/70 hover:text-white transition-colors"
-                >
-                  {item.name}
-                </Link>
-              </li>
+        <div className="mt-6 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-white/40">© {year} ProDevOpz Technologies. Built in India, shipped worldwide.</p>
+          <div className="flex items-center gap-5">
+            {socials.map((s) => (
+              <a key={s.n} href={s.h} target="_blank" rel="noopener noreferrer" className="text-xs text-white/50 hover:text-white inline-flex items-center gap-0.5 transition-colors">
+                {s.n} <ArrowUpRight className="w-3 h-3" />
+              </a>
             ))}
-          </ul>
-        </div>
-
-        {/* Company Quick Links */}
-        <div>
-          <h4 className="font-display text-sm font-semibold text-white tracking-wider uppercase mb-4">
-            Navigation
-          </h4>
-          <ul className="flex flex-col gap-2.5">
-            {companyLinks.map((item) => (
-              <li key={item.name}>
-                <Link
-                  href={item.href}
-                  className="text-xs text-foreground/70 hover:text-white transition-colors"
-                >
-                  {item.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Contacts & Socials */}
-        <div className="flex flex-col gap-4">
-          <h4 className="font-display text-sm font-semibold text-white tracking-wider uppercase">
-            Connect
-          </h4>
-          <div className="flex flex-col gap-3">
-            <a
-              href="mailto:contactprodevopz@gmail.com"
-              className="flex items-center gap-2 text-xs text-foreground/70 hover:text-white transition-colors"
-            >
-              <Mail className="w-4 h-4 text-accent-orange" />
-              contactprodevopz@gmail.com
-            </a>
-            <a
-              href="https://prodevopz.jobsio.in"
-              className="flex items-center gap-2 text-xs text-foreground/70 hover:text-white transition-colors"
-            >
-              <Globe className="w-4 h-4 text-accent-blue" />
-              prodevopz.jobsio.in
-            </a>
           </div>
-          <div className="flex items-center gap-4 mt-2">
-            <a
-              href="https://instagram.com/prodevopz.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-semibold text-foreground/60 hover:text-white transition-colors bg-white/[0.03] hover:bg-white/[0.08] px-3 py-1.5 rounded-lg border border-white/5"
-            >
-              Instagram
-            </a>
-            <a
-              href="https://linkedin.com/company/prodevopz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-semibold text-foreground/60 hover:text-white transition-colors bg-white/[0.03] hover:bg-white/[0.08] px-3 py-1.5 rounded-lg border border-white/5"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://x.com/Ammarmaster_"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-semibold text-foreground/60 hover:text-white transition-colors bg-white/[0.03] hover:bg-white/[0.08] px-3 py-1.5 rounded-lg border border-white/5"
-            >
-              X (@Ammarmaster_)
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto border-t border-white/[0.05] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <span className="text-[10px] text-foreground/40">
-          &copy; {currentYear} ProDevOpz Technologies. All rights reserved.
-        </span>
-        <div className="flex gap-6">
-          <Link href="/privacy" className="text-[10px] text-foreground/40 hover:text-white">
-            Privacy Policy
-          </Link>
-          <Link href="/terms" className="text-[10px] text-foreground/40 hover:text-white">
-            Terms of Service
-          </Link>
         </div>
       </div>
     </footer>

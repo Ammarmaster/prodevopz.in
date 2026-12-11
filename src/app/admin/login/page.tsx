@@ -1,6 +1,11 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ShieldCheck, Lock, Mail, AlertCircle } from "lucide-react";
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
+
+// Private page: personal documents / accounts stay out of search engines.
+export const metadata: Metadata = { title: "Admin sign in", ...noIndex };
 
 interface Props {
   searchParams: Promise<{ error?: string }>;

@@ -17,6 +17,11 @@ import {
   ShieldCheck,
   Plus,
 } from "lucide-react";
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
+
+// Private page: personal documents / accounts stay out of search engines.
+export const metadata: Metadata = { title: "Client Hub", ...noIndex };
 
 interface Props {
   searchParams: Promise<{ clientId?: string }>;

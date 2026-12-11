@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "S1Pro — Auto Mobile Silent App by Geofence Target Area & Range | ProDevOpz",
+  title: "S1Pro — Auto Mobile Silent App by Geofence Target Area & Range",
   description:
     "S1Pro is an automated mobile silent and DND profiler app developed by ProDevOpz. Automatically silences your phone when entering added target areas and range (mosques, colleges, offices, hospitals) and restores sound when leaving.",
   alternates: {
@@ -258,10 +258,10 @@ export default function S1ProPage() {
               SQLite Studio Product
             </Link>
             <Link
-              href="/ezbill"
+              href="/bilkit"
               className="flex items-center gap-1.5 text-xs font-semibold text-foreground/80 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] px-4 py-2.5 rounded-xl border border-white/5 transition-colors"
             >
-              EzBill Software
+              Bilkit POS
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

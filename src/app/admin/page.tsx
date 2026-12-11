@@ -19,6 +19,11 @@ import {
   TrendingUp,
   Cpu,
 } from "lucide-react";
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
+
+// Private page: personal documents / accounts stay out of search engines.
+export const metadata: Metadata = { title: "Admin", ...noIndex };
 
 export const dynamic = "force-dynamic";
 

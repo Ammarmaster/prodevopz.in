@@ -1134,7 +1134,7 @@ export default function InternshipPortal() {
             Build Software Solutions With Us
           </h2>
           <p className="text-xs text-foreground/60 leading-relaxed">
-            Explore our company story, leadership team, product portfolio including EzBill and S1Pro, and open careers.
+            Explore our company story, leadership team, product portfolio including Bilkit and S1Pro, and open careers.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">

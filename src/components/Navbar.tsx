@@ -1,154 +1,179 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Menu, X, ArrowUpRight, Cpu, User } from "lucide-react";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X, ArrowUpRight, ChevronDown, Bot, Cloud, Globe, Boxes, Smartphone } from "lucide-react";
+
+const links = [
+  { name: "Work", href: "/portfolio" },
+  { name: "About", href: "/about" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "Blog", href: "/blog" },
+  { name: "Careers", href: "/careers" },
+];
+
+const servicesMenu = [
+  { name: "Web platforms", slug: "web-development", d: "Next.js SaaS, portals, SEO", I: Globe },
+  { name: "Mobile apps", slug: "mobile-development", d: "Flutter, Kotlin, React Native", I: Smartphone },
+  { name: "AI & automation", slug: "ai-development", d: "LLMs, RAG, agents", I: Bot },
+  { name: "ERP, POS & CRM", slug: "erp-crm-systems", d: "Billing, inventory, HRMS", I: Boxes },
+  { name: "Cloud & DevOps", slug: "cloud-services", d: "Docker, K8s, CI/CD", I: Cloud },
+];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [svc, setSvc] = useState(false);
+  const path = usePathname();
 
-  const links = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Portfolio", href: "/portfolio" },
-    { name: "Pricing", href: "/pricing" },
-    { name: "Blog", href: "/blog" },
-    { name: "Careers", href: "/careers" },
-  ];
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
 
-  const popularServices = [
-    { name: "AI Development", slug: "ai-development" },
-    { name: "App Development", slug: "mobile-development" },
-    { name: "Cloud & DevOps", slug: "cloud-services" },
-    { name: "Enterprise ERP", slug: "erp-crm-systems" },
-  ];
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
 
   return (
-    <nav className="sticky top-0 w-full z-50 px-4 md:px-8 py-4 bg-transparent">
-      <div className="max-w-7xl mx-auto flex items-center justify-between glass-panel px-6 py-3 border-white/[0.06] shadow-2xl">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <img src="/logo.jpg" alt="ProDevOpz Logo" className="w-8 h-8 rounded-lg object-contain shadow-lg group-hover:scale-105 transition-transform bg-black" />
-          <span className="font-display font-bold text-xl tracking-tight bg-gradient-to-r from-white via-white to-accent-orange bg-clip-text text-transparent">
+    <header className="fixed top-0 inset-x-0 z-50 flex justify-center px-3 pt-3 sm:pt-4">
+      <nav
+        className={`w-full flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(.2,.8,.2,1)] rounded-full border ${
+          scrolled
+            ? "max-w-5xl bg-[#0b0b0f]/75 backdrop-blur-xl border-white/10 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] px-3 py-2"
+            : "max-w-7xl bg-transparent border-transparent px-4 py-3"
+        }`}
+      >
+        <Link href="/" className="flex items-center gap-2.5 group pl-1" aria-label="ProDevOpz home">
+          <Image src="/logo.jpg" alt="" width={32} height={32} priority className="w-8 h-8 rounded-lg object-contain bg-black ring-1 ring-white/10 group-hover:scale-105 transition-transform" />
+          <span className="font-display font-semibold text-[17px] tracking-tight text-white">
             ProDevOpz
           </span>
         </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-6">
-          {links.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-foreground/80 hover:text-white hover:underline decoration-accent-orange underline-offset-4 transition-colors"
+        <div className="hidden lg:flex items-center gap-1">
+          <div className="relative" onMouseEnter={() => setSvc(true)} onMouseLeave={() => setSvc(false)}>
+            <button
+              className="flex items-center gap-1 px-3.5 py-2 rounded-full text-sm text-white/70 hover:text-white transition-colors"
+              aria-expanded={svc}
+              onClick={() => setSvc((v) => !v)}
             >
-              {link.name}
-            </Link>
-          ))}
-          {/* Services Dropdown Trigger (simulated or direct links) */}
-          <div className="relative group/dropdown">
-            <span className="text-sm font-medium text-foreground/80 hover:text-white cursor-pointer transition-colors flex items-center gap-0.5">
-              Services
-            </span>
-            <div className="absolute top-full left-0 mt-2 w-48 rounded-xl glass-panel p-2 border-white/[0.08] hidden group-hover/dropdown:block animate-fade-in shadow-2xl">
-              {popularServices.map((service) => (
-                <Link
-                  key={service.name}
-                  href={`/services/${service.slug}`}
-                  className="block px-3 py-2 rounded-lg text-xs font-medium text-foreground/80 hover:text-white hover:bg-white/[0.05] transition-colors"
+              Services <ChevronDown className={`w-3.5 h-3.5 transition-transform ${svc ? "rotate-180" : ""}`} />
+            </button>
+            <AnimatePresence>
+              {svc && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute left-1/2 -translate-x-1/2 top-full pt-3"
                 >
-                  {service.name}
+                  <div className="w-[520px] grid grid-cols-2 gap-1 p-2 rounded-2xl bg-[#0d0d12]/95 backdrop-blur-xl border border-white/10 shadow-2xl">
+                    {servicesMenu.map(({ name, slug, d, I }) => (
+                      <Link
+                        key={slug}
+                        href={`/services/${slug}`}
+                        onClick={() => setSvc(false)}
+                        className="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.05] transition-colors group"
+                      >
+                        <span className="w-9 h-9 shrink-0 rounded-lg grid place-items-center bg-white/[0.04] border border-white/[0.08] group-hover:border-accent-orange/50 group-hover:text-accent-orange text-white/70 transition-colors">
+                          <I className="w-4 h-4" />
+                        </span>
+                        <span>
+                          <span className="block text-sm font-medium text-white">{name}</span>
+                          <span className="block text-xs text-white/45 mt-0.5">{d}</span>
+                        </span>
+                      </Link>
+                    ))}
+                    <Link
+                      href="/portfolio"
+                      onClick={() => setSvc(false)}
+                      className="flex flex-col justify-center p-3 rounded-xl bg-gradient-to-br from-accent-orange/20 to-transparent border border-accent-orange/20 hover:border-accent-orange/50 transition-colors"
+                    >
+                      <span className="text-sm font-medium text-white flex items-center gap-1">See shipped work <ArrowUpRight className="w-3.5 h-3.5" /></span>
+                      <span className="text-xs text-white/50 mt-0.5">12 products, live and open source</span>
+                    </Link>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          {links.map((l) => {
+            const active = path === l.href;
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`relative px-3.5 py-2 rounded-full text-sm transition-colors ${active ? "text-white" : "text-white/70 hover:text-white"}`}
+              >
+                {active && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-full bg-white/[0.07]" />}
+                <span className="relative">{l.name}</span>
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="hidden lg:flex items-center gap-2">
+          <Link href="/internship" className="px-3.5 py-2 rounded-full text-sm text-white/70 hover:text-white transition-colors">
+            Internships
+          </Link>
+          <Link href="/#contact" className="btn-primary !py-2.5 !px-4 !text-[13px]">
+            Start a project <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <button
+          onClick={() => setOpen((v) => !v)}
+          className="lg:hidden w-10 h-10 grid place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white"
+          aria-label={open ? "Close menu" : "Open menu"}
+        >
+          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="lg:hidden fixed inset-0 top-0 -z-10 bg-[#060608]/97 backdrop-blur-2xl pt-24 px-6 pb-8 flex flex-col overflow-y-auto"
+          >
+            <div className="flex flex-col">
+              {[{ name: "Home", href: "/" }, ...links, { name: "Internships", href: "/internship" }, { name: "Client Hub", href: "/client" }].map((l, i) => (
+                <motion.div
+                  key={l.href}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.04 * i, duration: 0.4 }}
+                >
+                  <Link href={l.href} onClick={() => setOpen(false)} className="flex items-center justify-between py-4 border-b border-white/[0.07] font-display text-3xl text-white">
+                    {l.name}
+                    <ArrowUpRight className="w-5 h-5 text-white/30" />
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+            <p className="eyebrow mt-8 mb-3">Services</p>
+            <div className="grid grid-cols-2 gap-2">
+              {servicesMenu.map(({ name, slug, I }) => (
+                <Link key={slug} href={`/services/${slug}`} onClick={() => setOpen(false)} className="flex items-center gap-2 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-sm text-white/80">
+                  <I className="w-4 h-4 text-accent-orange" /> {name}
                 </Link>
               ))}
-              <div className="border-t border-white/[0.05] my-1" />
-              <Link
-                href="/services/web-development"
-                className="block px-3 py-2 rounded-lg text-xs font-medium text-foreground/80 hover:text-white hover:bg-white/[0.05]"
-              >
-                All Services
-              </Link>
             </div>
-          </div>
-        </div>
-
-        {/* CTA Buttons */}
-        <div className="hidden lg:flex items-center gap-4">
-          <Link
-            href="/client"
-            className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5 transition-all text-foreground/90 hover:text-white"
-          >
-            <User className="w-3.5 h-3.5" />
-            Client Hub
-          </Link>
-          <Link href="/internship" className="btn-animated-border">
-            <span className="btn-animated-border-inner text-xs px-4 py-2 flex items-center gap-1">
-              Internship Portal
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </span>
-          </Link>
-        </div>
-
-        {/* Mobile Menu Trigger */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden p-1.5 rounded-lg border border-white/10 text-foreground/80 hover:text-white hover:bg-white/5 transition-colors"
-        >
-          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      {isOpen && (
-        <div className="lg:hidden mt-2 max-w-7xl mx-auto rounded-2xl glass-panel p-6 border-white/[0.08] shadow-2xl flex flex-col gap-4 animate-slide-down">
-          {links.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className="text-sm font-medium text-foreground/80 hover:text-white py-1 transition-colors"
-            >
-              {link.name}
+            <Link href="/#contact" onClick={() => setOpen(false)} className="btn-primary justify-center mt-8">
+              Start a project <ArrowUpRight className="w-4 h-4" />
             </Link>
-          ))}
-          <div className="border-t border-white/[0.05] my-2" />
-          <p className="text-xs font-semibold text-accent-orange uppercase tracking-wider">
-            Popular Services
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            {popularServices.map((service) => (
-              <Link
-                key={service.name}
-                href={`/services/${service.slug}`}
-                onClick={() => setIsOpen(false)}
-                className="text-xs font-medium text-foreground/75 hover:text-white py-1 transition-colors"
-              >
-                {service.name}
-              </Link>
-            ))}
-          </div>
-          <div className="border-t border-white/[0.05] my-2" />
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Link
-              href="/client"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-xl border border-white/10 hover:bg-white/5 transition-all w-full text-center"
-            >
-              <User className="w-3.5 h-3.5" />
-              Client Hub
-            </Link>
-            <Link
-              href="/internship"
-              onClick={() => setIsOpen(false)}
-              className="btn-animated-border w-full text-center flex justify-center"
-            >
-              <span className="btn-animated-border-inner text-xs px-4 py-2.5 flex items-center justify-center gap-1 w-full">
-                Internship Portal
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </div>
-        </div>
-      )}
-    </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

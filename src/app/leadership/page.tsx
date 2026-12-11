@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Leadership Team | ProDevOpz",
+  title: "Leadership Team",
   description:
     "Meet the executive leadership team at ProDevOpz: CEO Saad Mulla, Co-Founder Ruvaid Shaikh, and Managing Director Vaibhav Yalamalle driving software innovation.",
   alternates: {
@@ -222,7 +222,7 @@ export default function LeadershipPage() {
             Looking for Founder Ammar Master?
           </h2>
           <p className="text-xs text-foreground/60 leading-relaxed">
-            Learn about Ammar Master (Jalaluddin Master), the Founder and Software Engineer behind ProDevOpz, systems architecture, and the EzBill billing platform.
+            Learn about Ammar Master (Jalaluddin Master), the Founder and Software Engineer behind ProDevOpz, systems architecture, and the Bilkit restaurant POS.
           </p>
         </div>
         <Link

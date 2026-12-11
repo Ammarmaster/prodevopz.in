@@ -3,6 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 import PrintButton from "@/components/PrintButton";
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
+
+// Private page: personal documents / accounts stay out of search engines.
+export const metadata: Metadata = { title: "Internship Certificate", ...noIndex };
 
 interface Props {
   searchParams: Promise<{ studentId?: string; id?: string; cert?: string }>;

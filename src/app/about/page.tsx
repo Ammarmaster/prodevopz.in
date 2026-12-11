@@ -7,14 +7,14 @@ import { Sparkles, Calendar, Award, Target, Eye, Users, ArrowRight, UserCheck, C
 export const metadata: Metadata = {
   title: "About ProDevOpz | Software Development Company",
   description:
-    "Learn about ProDevOpz, our mission, values, and leadership. Founded by Ammar Master (Jalaluddin Master), ProDevOpz builds modern software, AI systems, cloud architectures, and products like EzBill.",
+    "Learn about ProDevOpz, our mission, values, and leadership. Founded by Ammar Master (Jalaluddin Master), ProDevOpz builds modern software, AI systems, cloud architectures, and products like Bilkit.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About ProDevOpz | Software Development Company",
     description:
-      "Learn about ProDevOpz, our mission, values, and leadership. Founded by Ammar Master (Jalaluddin Master), ProDevOpz builds modern software, AI systems, cloud architectures, and products like EzBill.",
+      "Learn about ProDevOpz, our mission, values, and leadership. Founded by Ammar Master (Jalaluddin Master), ProDevOpz builds modern software, AI systems, cloud architectures, and products like Bilkit.",
     url: "https://prodevopz.jobsio.in/about",
     siteName: "ProDevOpz",
     locale: "en_IN",
@@ -63,7 +63,7 @@ export default function About() {
         "legalName": "ProDevOpz Technologies",
         "url": "https://prodevopz.jobsio.in/",
         "logo": "https://prodevopz.jobsio.in/logo.jpg",
-        "description": "ProDevOpz is a certified MSME and ISO-compliant software development company providing web development, mobile apps, cloud DevOps, AI engineering, and products like EzBill, S1Pro, and SQLite Studio.",
+        "description": "ProDevOpz is a certified MSME and ISO-compliant software development company providing web development, mobile apps, cloud DevOps, AI engineering, and products like Bilkit, S1Pro, and SQLite Studio.",
         "sameAs": [
           "https://linkedin.com/company/prodevopz",
           "https://instagram.com/prodevopz.in",
@@ -113,7 +113,7 @@ export default function About() {
   const milestones = [
     { year: "2024", title: "Company Founded", desc: "ProDevOpz established by Ammar Master to bring modern AI architecture and software engineering to startup web systems." },
     { year: "2025", title: "MSME & ISO Certifications", desc: "Recognized as a registered MSME software enterprise adhering to ISO 9001:2015 standards." },
-    { year: "2026", title: "Launch of Automation Platform & EzBill", desc: "Introduced our autonomous internship management platform and EzBill enterprise billing software suite." },
+    { year: "2026", title: "Launch of Automation Platform & EzBill (now Bilkit)", desc: "Introduced our autonomous internship management platform and EzBill billing app (now Bilkit)." },
   ];
 
   const values = [
@@ -141,7 +141,7 @@ export default function About() {
           Our Story, Vision, &amp; Leadership
         </h1>
         <p className="text-sm text-foreground/50 leading-relaxed">
-          ProDevOpz is a certified MSME and ISO-compliant software development company. We partner with startups and enterprises globally to deliver state-of-the-art web products, mobile applications, cloud infrastructures, AI architectures, and software products like EzBill.
+          ProDevOpz is a certified MSME and ISO-compliant software development company. We partner with startups and enterprises globally to deliver state-of-the-art web products, mobile applications, cloud infrastructures, AI architectures, and software products like Bilkit.
         </p>
       </div>
 
@@ -198,7 +198,7 @@ export default function About() {
               </div>
 
               <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed">
-                Ammar Master (also known as Jalaluddin Master) is the Founder and Software Engineer behind ProDevOpz. He leads technical architecture, systems engineering, and product development, creating robust web platforms, intelligent AI integrations, cloud infrastructures, and billing software like EzBill for businesses and startups.
+                Ammar Master (also known as Jalaluddin Master) is the Founder and Software Engineer behind ProDevOpz. He leads technical architecture, systems engineering, and product development, creating robust web platforms, intelligent AI integrations, cloud infrastructures, and billing software like Bilkit for businesses and startups.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -236,7 +236,7 @@ export default function About() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Server className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Cloud DevOps &amp; EzBill POS Systems</span>
+                  <span>Cloud DevOps &amp; Bilkit POS Systems</span>
                 </li>
               </ul>
             </div>

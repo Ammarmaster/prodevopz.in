@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Cpu, Check, ArrowRight, Clock, Star, Terminal, Zap, ShieldAlert, Sparkles, Award, Layers } from "lucide-react";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { ogImage } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -644,16 +645,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!data) {
     return {
-      title: "Service profile | ProDevOpz",
+      title: "Service profile",
       description: "Custom software engineering and AI integration services.",
     };
   }
 
   return {
-    title: `${data.title} | Premium Services | ProDevOpz`,
+    title: `${data.title} Services`,
     description: data.desc,
     keywords: [slug, ...data.techStack, ...data.features, "software making agency", "custom software development", "prodevopz"],
+    alternates: { canonical: `/services/${slug}` },
+    twitter: {
+      card: "summary_large_image",
+      title: `${data.title} | ProDevOpz`,
+      description: data.desc,
+      images: [ogImage(data.title, "Services · ProDevOpz").url],
+    },
     openGraph: {
+      images: [ogImage(data.title, "Services · ProDevOpz")],
       title: `${data.title} | ProDevOpz`,
       description: data.desc,
       url: `https://prodevopz.jobsio.in/services/${slug}`,

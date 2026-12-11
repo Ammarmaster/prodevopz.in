@@ -1,681 +1,418 @@
 import Link from "next/link";
 import Image from "next/image";
-import ProjectEstimator from "@/components/ProjectEstimator";
-import MacbookMockup from "@/components/MacbookMockup";
 import {
-  Cpu,
-  ArrowRight,
-  ShieldCheck,
-  Sparkles,
-  Server,
-  Zap,
-  CheckCircle,
-  GraduationCap,
-  TrendingUp,
+  ArrowUpRight,
+  ArrowDown,
   Award,
-  Layers,
-  UserCheck,
-  Code2,
+  ShieldCheck,
+  Check,
+  X as XIcon,
+  Mail,
+  Sparkles,
 } from "lucide-react";
+import ProjectEstimator from "@/components/ProjectEstimator";
+import HeroCanvas from "@/components/site/HeroCanvas";
+import { Reveal, SplitWords } from "@/components/site/Reveal";
+import Counter from "@/components/site/Counter";
+import ServiceTabs from "@/components/site/ServiceTabs";
+import ProcessLine from "@/components/site/ProcessLine";
+import Faq from "@/components/site/Faq";
+import RotatingWord from "@/components/site/RotatingWord";
+import ContactCard from "@/components/site/ContactCard";
+import { FlagshipCard, OpenSourceCard, LabCard } from "@/components/site/WorkCards";
+import { flagship, openSource, engineered, stack, BILKIT_ICON, BILKIT_PLAY_URL } from "@/lib/works";
+import { PlayIcon } from "@/components/site/PlayBadge";
+import { jsonLd } from "@/lib/jsonld";
+
+const team = [
+  { name: "Ammar Master", role: "Founder & Lead Engineer", img: "/ammar-master-jalaluddin-master-founder-prodevopz.jpg", href: "/founder/ammar-master", note: "Also known as Md Jalaluddin Master" },
+  { name: "Saad Mulla", role: "Chief Executive Officer", img: "/team/saad-mulla-ceo-of-prodevopz.jpg", href: "/leadership/saad-mulla", note: "Dodda Ballapur, Karnataka" },
+  { name: "Ruvaid Shaikh", role: "Co-Founder", img: "/team/ruvaid-shaikh-cofounder-of-prodevopz.jpg", href: "/leadership/ruvaid-shaikh", note: "Sangli, Maharashtra" },
+  { name: "Vaibhav Yalamalle", role: "Managing Director", img: "/team/vaibhav-yalamalle-md-of-prodevopz.jpg", href: "/leadership/vaibhav-yalamalle", note: "Athani, Karnataka" },
+];
+
+const stats = [
+  { v: "12+", l: "Products built in-house", s: "Live, in production or open source" },
+  { v: "1,000+", l: "Tools live on NestTools", s: "Every one runs in the browser" },
+  { v: "25+", l: "Client businesses", s: "Retail, education, services, SaaS" },
+  { v: "5,000+", l: "Engineers trained", s: "Through our internship cohorts" },
+];
+
+const compare = [
+  ["Ships and runs its own products", true, false, false],
+  ["Fixed-scope quote before work starts", true, false, true],
+  ["Weekly live demo on a staging link", true, false, false],
+  ["Design, mobile, web, AI and cloud in one team", true, true, false],
+  ["You own 100% of the code and accounts", true, false, true],
+  ["Founder-level attention on your project", true, false, true],
+] as const;
+
+const faqs = [
+  { q: "How much does a project cost?", a: "Most MVPs land between ₹1–5 lakh and most full products between ₹5–15 lakh, depending on platforms and features. Use the estimator above for a ballpark; after a free call you get a fixed written quote, so the number does not drift." },
+  { q: "How long until I have something live?", a: "A focused MVP usually ships in 4–8 weeks. You get a staging link in the first sprint and a live demo every week after, so you see progress long before launch day." },
+  { q: "Do I own the code?", a: "Yes. The repository, cloud accounts, domains and store listings are created in your name or transferred to you at handover. No lock-in." },
+  { q: "Can you sign an NDA?", a: "Yes, before the first detailed call if you prefer. Your idea stays yours." },
+  { q: "Which technologies do you use?", a: "Mostly Next.js, React and Node on the web; Flutter and Kotlin on mobile; PostgreSQL, Supabase and Prisma for data; Docker and Kubernetes on AWS, GCP or Cloudflare; OpenAI and Claude for AI features. We pick what fits your product, not what is fashionable." },
+  { q: "What happens after launch?", a: "We stay on: monitoring, fixes, and new features on a monthly plan, or a clean handover to your own team with documentation." },
+];
 
 export default function Home() {
-  const stats = [
-    { value: "120+", label: "Products Shipped" },
-    { value: "25+", label: "Enterprise Clients" },
-    { value: "99.8%", label: "SLA Retention" },
-    { value: "5000+", label: "Upskilled Interns" },
-  ];
-
-  const services = [
-    {
-      icon: <Sparkles className="w-6 h-6 text-accent-orange" />,
-      title: "AI Development",
-      slug: "ai-development",
-      desc: "Integrate LLMs, neural networks, computer vision, and custom chatbot engines directly into your business logic.",
-    },
-    {
-      icon: <Cpu className="w-6 h-6 text-accent-purple" />,
-      title: "Mobile App Development",
-      slug: "mobile-development",
-      desc: "Native-grade iOS & Android applications built with Swift, Kotlin, React Native, and Flutter for fluid UI performance.",
-    },
-    {
-      icon: <Layers className="w-6 h-6 text-accent-blue" />,
-      title: "Web App Development",
-      slug: "web-development",
-      desc: "Supercharge your business with premium Next.js, React, and Node.js web systems optimized for 100 Lighthouse scores.",
-    },
-    {
-      icon: <Server className="w-6 h-6 text-emerald-400" />,
-      title: "Cloud Services & DevOps",
-      slug: "cloud-services",
-      desc: "Robust AWS/Azure deployment architectures, Docker/Kubernetes container orchestration, and automated CI/CD pipelines.",
-    },
-    {
-      icon: <ShieldCheck className="w-6 h-6 text-red-400" />,
-      title: "Enterprise ERP & CRM",
-      slug: "erp-crm-systems",
-      desc: "Bespoke systems (POS, Billing, Inventory, HRMS, CRM, Hospital/School ERP) custom engineered to synchronize your business operations.",
-    },
-  ];
-
-  const technologies = [
-    "Next.js 15",
-    "React 19",
-    "Tailwind CSS v4",
-    "TypeScript",
-    "Prisma",
-    "PostgreSQL",
-    "Docker",
-    "Kubernetes",
-    "FastAPI",
-    "LangChain",
-    "OpenAI",
-    "Claude API",
-    "AWS Cloud",
-    "Vercel",
-    "Redis",
-  ];
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://prodevopz.jobsio.in/#organization",
-        "name": "ProDevOpz",
-        "legalName": "ProDevOpz Technologies",
-        "url": "https://prodevopz.jobsio.in/",
-        "logo": "https://prodevopz.jobsio.in/logo.jpg",
-        "image": "https://prodevopz.jobsio.in/logo.jpg",
-        "description": "ProDevOpz is a custom software development and technology company building scalable web applications, mobile apps, AI solutions, and software products including EzBill.",
-        "sameAs": [
-          "https://linkedin.com/company/prodevopz",
-          "https://instagram.com/prodevopz.in",
-          "https://github.com/Ammarmaster",
-          "https://x.com/Ammarmaster_"
-        ],
-        "founder": {
-          "@type": "Person",
-          "@id": "https://prodevopz.jobsio.in/founder/ammar-master#person",
-          "name": "Ammar Master",
-          "alternateName": ["Jalaluddin Master", "Md Jalaluddin Master"],
-          "jobTitle": "Founder & Software Engineer",
-          "image": "https://prodevopz.jobsio.in/ammar-master-jalaluddin-master-founder-prodevopz.jpg",
-          "url": "https://prodevopz.jobsio.in/founder/ammar-master"
-        },
-        "member": [
-          {
-            "@type": "Person",
-            "@id": "https://prodevopz.jobsio.in/leadership/saad-mulla#person",
-            "name": "Saad Mulla",
-            "jobTitle": "Chief Executive Officer (CEO)",
-            "url": "https://prodevopz.jobsio.in/leadership/saad-mulla"
-          },
-          {
-            "@type": "Person",
-            "@id": "https://prodevopz.jobsio.in/leadership/ruvaid-shaikh#person",
-            "name": "Ruvaid Shaikh",
-            "jobTitle": "Co-Founder",
-            "url": "https://prodevopz.jobsio.in/leadership/ruvaid-shaikh"
-          },
-          {
-            "@type": "Person",
-            "@id": "https://prodevopz.jobsio.in/leadership/vaibhav-yalamalle#person",
-            "name": "Vaibhav Yalamalle",
-            "jobTitle": "Managing Director (MD)",
-            "url": "https://prodevopz.jobsio.in/leadership/vaibhav-yalamalle"
-          }
-        ],
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "email": "contactprodevopz@gmail.com",
-          "contactType": "customer service"
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://prodevopz.jobsio.in/#website",
-        "url": "https://prodevopz.jobsio.in/",
-        "name": "ProDevOpz",
-        "description": "Official Web Presence of ProDevOpz - Custom Software Development & Technology Solutions.",
-        "publisher": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://prodevopz.jobsio.in/founder/ammar-master#person",
-        "name": "Ammar Master",
-        "alternateName": ["Jalaluddin Master", "Md Jalaluddin Master"],
-        "jobTitle": "Founder & Software Engineer",
-        "image": "https://prodevopz.jobsio.in/ammar-master-jalaluddin-master-founder-prodevopz.jpg",
-        "worksFor": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        },
-        "url": "https://prodevopz.jobsio.in/founder/ammar-master",
-        "sameAs": [
-          "https://x.com/Ammarmaster_",
-          "https://github.com/Ammarmaster"
-        ]
-      },
-      {
-        "@type": "Person",
-        "@id": "https://prodevopz.jobsio.in/leadership/saad-mulla#person",
-        "name": "Saad Mulla",
-        "jobTitle": "Chief Executive Officer (CEO)",
-        "image": "https://prodevopz.jobsio.in/team/saad-mulla-ceo-of-prodevopz.jpg",
-        "worksFor": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        },
-        "url": "https://prodevopz.jobsio.in/leadership/saad-mulla"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://prodevopz.jobsio.in/leadership/ruvaid-shaikh#person",
-        "name": "Ruvaid Shaikh",
-        "jobTitle": "Co-Founder",
-        "image": "https://prodevopz.jobsio.in/team/ruvaid-shaikh-cofounder-of-prodevopz.jpg",
-        "worksFor": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        },
-        "url": "https://prodevopz.jobsio.in/leadership/ruvaid-shaikh"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://prodevopz.jobsio.in/leadership/vaibhav-yalamalle#person",
-        "name": "Vaibhav Yalamalle",
-        "jobTitle": "Managing Director (MD)",
-        "image": "https://prodevopz.jobsio.in/team/vaibhav-yalamalle-md-of-prodevopz.jpg",
-        "worksFor": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        },
-        "url": "https://prodevopz.jobsio.in/leadership/vaibhav-yalamalle"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://prodevopz.jobsio.in/ezbill#software",
-        "name": "EzBill",
-        "alternateName": ["EZBill", "EZ Bill"],
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web, Android, Windows, Cloud",
-        "description": "EzBill (EZBill) is a business billing and management software product developed by ProDevOpz, with billing, invoicing, sales and analytics capabilities.",
-        "url": "https://prodevopz.jobsio.in/ezbill",
-        "image": "https://prodevopz.jobsio.in/products/ezbill-app-icon.png",
-        "author": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        },
-        "creator": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://prodevopz.jobsio.in/s1pro#software",
-        "name": "S1Pro",
-        "alternateName": ["S1Pro Silent App", "S1 Pro", "S1Pro Auto Mobile Silent Profiler"],
-        "applicationCategory": "MobileApplication",
-        "operatingSystem": "Android, iOS, Mobile",
-        "description": "S1Pro is an automated mobile silent and DND profiler app developed by ProDevOpz. It automatically silences smartphones when entering added target areas and ranges (mosques, colleges, offices, hospitals) and seamlessly restores sound upon exit.",
-        "url": "https://prodevopz.jobsio.in/s1pro",
-        "image": "https://prodevopz.jobsio.in/products/s1pro-app-icon.png",
-        "author": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        },
-        "creator": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://prodevopz.jobsio.in/sql-compiler#software",
-        "name": "SQLite Studio",
-        "alternateName": [
-          "Online SQL Compiler",
-          "Free Online SQL Compiler",
-          "SQL ER Diagram Visualizer",
-          "SQLite WebAssembly IDE"
-        ],
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web, Browser, Cloud",
-        "description": "Free in-browser online SQL compiler and interactive database schema ER diagram visualizer powered by SQLite WebAssembly. Execute queries locally with zero latency, inspect foreign key relationships, and export datasets to CSV/JSON.",
-        "url": "https://prodevopz.jobsio.in/sql-compiler",
-        "sameAs": "https://sqlcompiler.jobsio.in/",
-        "image": "https://prodevopz.jobsio.in/products/sql-compiler-app-icon.jpg",
-        "author": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        },
-        "creator": {
-          "@id": "https://prodevopz.jobsio.in/#organization"
-        }
-      }
-    ]
-  };
-
   return (
-    <div className="w-full flex flex-col gap-24 overflow-x-hidden">
+    <div className="w-full overflow-x-clip">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "@id": "https://prodevopz.jobsio.in/#faq",
+            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }),
+        }}
       />
-      {/* 1. Hero Section */}
-      <section className="relative min-h-[85vh] flex items-center justify-center pt-24 px-4">
-        {/* Glow overlay */}
-        <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-[300px] sm:w-[500px] h-[300px] bg-accent-orange/10 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-12 relative z-10 px-4 w-full">
-          {/* Left Text Column */}
-          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-6">
-            {/* Badge */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.02] text-xs font-semibold text-foreground/80 shadow-md">
-              <Sparkles className="w-3.5 h-3.5 text-accent-orange animate-spin" />
-              <span>Certified MSME &amp; ISO Software Firm</span>
-            </div>
+      {/* ───────── HERO ───────── */}
+      <section className="relative -mt-24 min-h-[100svh] flex items-center pt-28 pb-16">
+        <div className="absolute inset-0 bg-grid pointer-events-none" />
+        <div className="absolute top-1/3 right-[8%] w-[520px] h-[520px] rounded-full bg-accent-orange/20 blur-[140px] pointer-events-none" />
 
-            {/* Heading */}
-            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight text-white max-w-4xl">
-              Building Intelligent{" "}
-              <span className="bg-gradient-to-r from-accent-orange via-accent-purple to-accent-blue bg-clip-text text-transparent">
-                Software
-              </span>{" "}
-              for the Future.
+        <div className="absolute inset-0 lg:left-[42%] opacity-60 lg:opacity-100">
+          <HeroCanvas />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-5 md:px-8 w-full grid lg:grid-cols-12 gap-10 pointer-events-none">
+          <div className="lg:col-span-7 flex flex-col gap-7 pointer-events-auto">
+            <Reveal>
+              <Link href="#work" className="inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur text-sm text-white/80 hover:border-white/25 transition-colors w-fit">
+                <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-green-500/10 text-green-400 text-xs font-medium">
+                  <span className="pulse-dot" /> 4 products live
+                </span>
+                See what we have shipped <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </Reveal>
+
+            <h1 className="font-display font-semibold tracking-[-0.045em] leading-[0.95] text-[13vw] sm:text-7xl lg:text-[5.6rem] text-white">
+              <SplitWords text="We build software" />
+              <br />
+              <span className="inline-flex items-baseline gap-[0.25em]">
+                <SplitWords text="that" delay={0.25} />
+                <RotatingWord
+                  words={["ships.", "scales.", "sells."]}
+                  className="font-serif italic font-normal tracking-[-0.02em] text-gradient pr-2"
+                />
+              </span>
             </h1>
 
-            {/* Subheading */}
-            <p className="text-sm sm:text-base text-foreground/60 max-w-2xl leading-relaxed">
-              Transforming complex startup and enterprise ideas into production-ready digital products. Leading custom web development, mobile apps, artificial intelligence engineering, and cloud automation.
-            </p>
+            <Reveal delay={0.35}>
+              <p className="text-lg sm:text-xl text-white/60 leading-relaxed max-w-xl">
+                ProDevOpz is a product engineering studio from India. We design and build web platforms, mobile apps and AI systems for startups and growing businesses, and we run products of our own.
+              </p>
+            </Reveal>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4 mt-4 w-full sm:w-auto justify-center lg:justify-start">
-              <Link href="/pricing" className="btn-animated-border">
-                <span className="btn-animated-border-inner text-xs px-6 py-3 flex items-center justify-center gap-1.5 font-bold">
-                  Launch Project Estimator
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-              </Link>
-              <Link
-                href="/internship"
-                className="flex items-center justify-center gap-1.5 text-xs font-bold px-6 py-3 rounded-full border border-white/10 hover:bg-white/5 transition-all text-white"
-              >
-                <GraduationCap className="w-4.5 h-4.5" />
-                Apply for Internship
-              </Link>
-            </div>
-          </div>
-
-          {/* Right 3D Mockup Column */}
-          <div className="lg:col-span-5 w-full flex justify-center items-center">
-            <MacbookMockup />
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Stats Section */}
-      <section className="px-4 md:px-8 max-w-7xl mx-auto w-full">
-        <div className="glass-panel border-white/[0.06] p-8 grid grid-cols-2 md:grid-cols-4 gap-8 divide-y md:divide-y-0 md:divide-x divide-white/[0.05]">
-          {stats.map((stat, i) => (
-            <div
-              key={i}
-              className="flex flex-col items-center text-center gap-2 pt-6 md:pt-0 first:pt-0"
-            >
-              <span className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
-                {stat.value}
-              </span>
-              <span className="text-[11px] font-semibold text-foreground/50 uppercase tracking-widest">
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. Tech stack Marquee */}
-      <section className="w-full overflow-hidden border-y border-white/[0.03] py-6 bg-white/[0.01]">
-        <div className="animate-marquee flex gap-12 text-sm font-semibold tracking-wider text-foreground/30 uppercase items-center">
-          {/* Double list for smooth loop */}
-          {[...technologies, ...technologies].map((tech, i) => (
-            <span key={i} className="hover:text-accent-orange transition-colors flex items-center gap-2">
-              <Zap className="w-3.5 h-3.5 text-accent-orange" />
-              {tech}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. Services List */}
-      <section className="px-4 md:px-8 max-w-7xl mx-auto w-full">
-        <div className="flex flex-col items-center text-center gap-4 mb-16">
-          <span className="text-xs font-bold text-accent-orange uppercase tracking-widest bg-accent-orange/10 px-3.5 py-1.5 rounded-full">
-            Our Expertise
-          </span>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white">
-            Custom Engineering for Scale.
-          </h2>
-          <p className="text-sm text-foreground/50 max-w-xl">
-            We architect and deploy modular applications that perform at lightning speed and grow seamlessly with your startup or enterprise.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, i) => (
-            <div key={i} className="glass-card p-6 flex flex-col justify-between text-left">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center mb-6">
-                  {service.icon}
-                </div>
-                <h3 className="font-display font-bold text-lg text-white mb-3">
-                  {service.title}
-                </h3>
-                <p className="text-xs text-foreground/60 leading-relaxed">
-                  {service.desc}
-                </p>
+            <Reveal delay={0.45}>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link href="#contact" className="btn-primary justify-center">
+                  Book a free strategy call <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link href="#work" className="btn-ghost justify-center">
+                  See our work
+                </Link>
               </div>
+            </Reveal>
 
-              <Link
-                href={`/services/${service.slug}`}
-                className="mt-6 text-xs font-semibold text-accent-orange hover:text-white flex items-center gap-1 hover:gap-2 transition-all w-fit"
-              >
-                Learn More <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. Meet the Founder Section */}
-      <section className="px-4 md:px-8 max-w-7xl mx-auto w-full">
-        <div className="glass-panel border-white/[0.08] p-8 md:p-12 relative overflow-hidden text-left">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-accent-purple/5 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            <div className="lg:col-span-8 flex flex-col gap-5">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold text-accent-orange uppercase tracking-wider bg-accent-orange/10 px-3 py-1 rounded-full border border-accent-orange/20">
-                  Leadership
-                </span>
-                <span className="text-[10px] font-medium text-foreground/50">
-                  ProDevOpz Engineering
-                </span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                <figure className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-white/10 shadow-xl shrink-0 bg-white/[0.02]">
-                  <Image
-                    src="/ammar-master-jalaluddin-master-founder-prodevopz.jpg"
-                    alt="Ammar Master (Jalaluddin Master), Founder of ProDevOpz"
-                    fill
-                    sizes="(max-width: 640px) 96px, 112px"
-                    className="object-cover object-top"
-                  />
-                </figure>
-                <div>
-                  <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
-                    Meet the Founder
-                  </h2>
-                  <h3 className="text-base sm:text-lg font-bold text-white mt-1">
-                    Ammar Master{" "}
-                    <span className="text-xs sm:text-sm font-semibold text-accent-purple">
-                      (Jalaluddin Master)
-                    </span>
-                  </h3>
-                  <p className="text-xs font-semibold text-foreground/70 mt-0.5">
-                    Founder &amp; Software Engineer at ProDevOpz
+            <Reveal delay={0.55}>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
+                <div className="flex items-center gap-3">
+                  <div className="flex -space-x-2.5">
+                    {team.map((t) => (
+                      <span key={t.name} className="relative w-9 h-9 rounded-full overflow-hidden ring-2 ring-[#060608]">
+                        <Image src={t.img} alt={t.name} fill sizes="36px" className="object-cover object-top" />
+                      </span>
+                    ))}
+                  </div>
+                  <p className="text-sm text-white/55 leading-tight">
+                    Founder-led team.<br />
+                    <span className="text-white/80">You talk to the people building it.</span>
                   </p>
                 </div>
+                <span className="hidden sm:block w-px h-8 bg-white/10" />
+                <div className="flex gap-4 text-xs text-white/55">
+                  <span className="flex items-center gap-1.5"><Award className="w-4 h-4 text-accent-orange" /> MSME registered</span>
+                  <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-accent-purple" /> ISO 9001 aligned</span>
+                </div>
               </div>
+            </Reveal>
+          </div>
 
-              <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed max-w-2xl">
-                Ammar Master (also known as Jalaluddin Master) is the Founder and Software Engineer behind ProDevOpz and the EzBill billing software suite. He leads technical architecture, system design, and AI engineering for startups and modern businesses.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  href="/founder/ammar-master"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 px-5 py-3 rounded-xl transition-all"
-                >
-                  <UserCheck className="w-4 h-4 text-accent-orange" />
-                  Meet Ammar Master
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-                <Link
-                  href="/founder/jalaluddin-master"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 px-5 py-3 rounded-xl transition-all"
-                >
-                  <UserCheck className="w-4 h-4 text-accent-purple" />
-                  Meet Jalaluddin Master
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+          {/* Floating proof chips around the 3D core (desktop) */}
+          <div className="hidden lg:block lg:col-span-5 relative">
+            <a href={BILKIT_PLAY_URL} target="_blank" rel="noopener noreferrer" className="absolute top-[8%] right-[4%] float-y glass-panel !bg-[#0b0b10]/85 !rounded-2xl px-4 py-3 flex items-center gap-3 pointer-events-auto hover:border-white/25 transition-colors">
+              <Image src={BILKIT_ICON} alt="Bilkit app icon" width={36} height={36} className="rounded-lg" />
+              <div>
+                <p className="text-sm text-white font-medium">Bilkit POS</p>
+                <p className="text-[11px] text-white/60 flex items-center gap-1.5"><PlayIcon className="w-3 h-3" /> on Google Play</p>
               </div>
+            </a>
+            <div className="absolute bottom-[18%] left-[0%] float-y [animation-delay:-2s] glass-panel !bg-[#0b0b10]/85 !rounded-2xl px-4 py-3 pointer-events-auto">
+              <p className="font-mono text-[11px] text-white/45">sqlite-studio</p>
+              <p className="font-mono text-sm text-[#34d399]">✓ query · 0.4 ms</p>
             </div>
-
-            <div className="lg:col-span-4 glass-card p-6 border-white/[0.06] flex flex-col gap-3">
-              <span className="text-[10px] font-bold text-accent-orange uppercase tracking-wider">
-                Engineering Specialties
-              </span>
-              <ul className="flex flex-col gap-2.5 text-xs text-foreground/70">
-                <li className="flex items-center gap-2">
-                  <Code2 className="w-3.5 h-3.5 text-accent-orange shrink-0" />
-                  <span>Next.js &amp; Full-Stack Web Development</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-accent-purple shrink-0" />
-                  <span>Applied AI &amp; LLM Workflows</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Server className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Cloud DevOps &amp; Container Architecture</span>
-                </li>
-              </ul>
+            <div className="absolute bottom-[4%] right-[10%] float-y [animation-delay:-4s] glass-panel !bg-[#0b0b10]/85 !rounded-2xl px-4 py-3 pointer-events-auto">
+              <p className="font-mono text-[11px] text-white/45">$ npm i -g devdust</p>
+              <p className="font-mono text-sm text-white">open source on npm</p>
             </div>
           </div>
         </div>
+
+        <a href="#stack" className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 text-white/40 hover:text-white transition-colors">
+          <span className="font-mono text-[10px] tracking-[0.25em] uppercase">Scroll</span>
+          <ArrowDown className="w-4 h-4 animate-bounce" />
+        </a>
       </section>
 
-      {/* 5.5. Leadership Team Section */}
-      <section className="px-4 md:px-8 max-w-7xl mx-auto w-full">
-        <div className="flex flex-col gap-8 text-left">
-          <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 border-b border-white/[0.05] pb-6">
-            <div>
-              <span className="text-[10px] font-bold text-accent-orange uppercase tracking-wider bg-accent-orange/10 px-3 py-1 rounded-full border border-accent-orange/20 w-fit">
-                Executive Leadership
+      {/* ───────── STACK MARQUEE ───────── */}
+      <section id="stack" className="relative py-10 border-y border-white/[0.06] bg-white/[0.01]">
+        <p className="eyebrow text-center mb-6">The stack behind every product we ship</p>
+        <div className="marquee-mask marquee-pause overflow-hidden">
+          <div className="animate-marquee gap-3">
+            {[...stack, ...stack].map((t, i) => (
+              <span key={i} className="shrink-0 px-5 py-2.5 rounded-full border border-white/[0.08] bg-white/[0.02] font-display text-lg text-white/55 hover:text-white hover:border-accent-orange/50 transition-colors">
+                {t}
               </span>
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2">
-                Meet Our Leadership Team
-              </h2>
-              <p className="text-xs text-foreground/60 mt-1 max-w-xl">
-                Driving innovation across custom software, AI integrations, enterprise ERP systems, and cloud infrastructure.
-              </p>
-            </div>
-            <Link
-              href="/leadership"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-accent-orange hover:text-white transition-colors"
-            >
-              <span>View All Leadership</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                name: "Saad Mulla",
-                role: "Chief Executive Officer (CEO)",
-                location: "Dodda Ballapur, Karnataka",
-                education: "Rani Channamma University (RCUB)",
-                image: "/team/saad-mulla-ceo-of-prodevopz.jpg",
-                alt: "Saad Mulla, CEO of ProDevOpz",
-                slug: "saad-mulla",
-                badge: "text-accent-orange bg-accent-orange/10 border-accent-orange/20",
-              },
-              {
-                name: "Ruvaid Shaikh",
-                role: "Co-Founder",
-                location: "Sangli, Maharashtra",
-                education: "Sanjay Ghodawat University",
-                image: "/team/ruvaid-shaikh-cofounder-of-prodevopz.jpg",
-                alt: "Ruvaid Shaikh, Co-Founder of ProDevOpz",
-                slug: "ruvaid-shaikh",
-                badge: "text-accent-purple bg-accent-purple/10 border-accent-purple/20",
-              },
-              {
-                name: "Vaibhav Yalamalle",
-                role: "Managing Director (MD)",
-                location: "Athani, Karnataka",
-                education: "KLE'S S.C.P Arts & D.D. Shirol PG College",
-                image: "/team/vaibhav-yalamalle-md-of-prodevopz.jpg",
-                alt: "Vaibhav Yalamalle, Managing Director of ProDevOpz",
-                slug: "vaibhav-yalamalle",
-                badge: "text-accent-blue bg-accent-blue/10 border-accent-blue/20",
-              },
-            ].map((m, idx) => (
-              <div
-                key={idx}
-                className="glass-card p-5 flex flex-col justify-between border-white/[0.08] relative overflow-hidden group hover:border-white/20 transition-all"
-              >
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center gap-4">
-                    <figure className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-white/10 shadow-lg shrink-0 bg-white/[0.02]">
-                      <Image
-                        src={m.image}
-                        alt={m.alt}
-                        fill
-                        sizes="(max-width: 640px) 64px, 80px"
-                        className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </figure>
-                    <div className="flex flex-col gap-0.5">
-                      <span className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border w-fit ${m.badge}`}>
-                        {m.role}
-                      </span>
-                      <h3 className="font-display font-bold text-base text-white mt-1">
-                        {m.name}
-                      </h3>
-                      <span className="text-[11px] text-foreground/50">{m.location}</span>
-                    </div>
-                  </div>
-                  <div className="text-[11px] text-foreground/60 bg-white/[0.02] p-2.5 rounded-lg border border-white/5">
-                    <span className="line-clamp-1">{m.education}</span>
-                  </div>
-                </div>
-                <div className="border-t border-white/[0.05] pt-3 mt-4">
-                  <Link
-                    href={`/leadership/${m.slug}`}
-                    className="flex items-center justify-between text-xs font-semibold text-foreground/80 hover:text-white transition-colors"
-                  >
-                    <span>View Profile</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-accent-orange group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. Project Estimator Section */}
-      <section className="px-4 md:px-8 max-w-7xl mx-auto w-full">
-        <div className="flex flex-col items-center text-center gap-4 mb-12">
-          <span className="text-xs font-bold text-accent-purple uppercase tracking-widest bg-accent-purple/10 px-3.5 py-1.5 rounded-full">
-            Budget Calculator
-          </span>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white">
-            Configure Your Project Value.
-          </h2>
-          <p className="text-sm text-foreground/50 max-w-xl">
-            Choose your target platform and modules using our interactive budget calculator to simulate initial development costs and timelines.
-          </p>
+      {/* ───────── STATS ───────── */}
+      <section className="max-w-7xl mx-auto px-5 md:px-8 py-24 sm:py-32">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.06] rounded-3xl overflow-hidden border border-white/[0.06]">
+          {stats.map((s, i) => (
+            <Reveal key={s.l} delay={i * 0.08} className="bg-[#08080b] p-6 sm:p-10 flex flex-col gap-2 h-full">
+              <Counter value={s.v} className="font-display font-semibold text-4xl sm:text-6xl tracking-[-0.04em] text-white" />
+              <p className="text-white/85 font-medium">{s.l}</p>
+              <p className="text-sm text-white/45">{s.s}</p>
+            </Reveal>
+          ))}
         </div>
-        <ProjectEstimator />
       </section>
 
-      {/* 7. Why Choose Us */}
-      <section className="px-4 md:px-8 max-w-7xl mx-auto w-full">
-        <div className="glass-panel border-white/[0.06] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center text-left">
-          <div className="flex flex-col gap-6">
-            <span className="text-xs font-bold text-accent-blue uppercase tracking-widest bg-accent-blue/10 px-3.5 py-1.5 rounded-full w-fit">
-              ProDevOpz Advantage
-            </span>
-            <h2 className="font-display font-black text-3xl sm:text-4xl text-white">
-              Why leading teams build with us.
+      {/* ───────── WORK ───────── */}
+      <section id="work" className="max-w-7xl mx-auto px-5 md:px-8 pb-24 sm:pb-32 scroll-mt-24">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div>
+            <Reveal><p className="eyebrow mb-4">Selected work · 01</p></Reveal>
+            <h2 className="font-display font-semibold text-5xl sm:text-7xl tracking-[-0.045em] leading-[0.95] text-white">
+              <SplitWords text="Proof," />{" "}
+              <span className="font-serif italic font-normal text-white/50">not promises.</span>
             </h2>
-            <p className="text-xs text-foreground/60 leading-relaxed">
-              We operate as your dedicated technology partners, combining award-winning design aesthetics with robust cloud engineering.
-            </p>
-
-            <ul className="flex flex-col gap-4 mt-2">
-              {[
-                {
-                  title: "AI-First Approach",
-                  desc: "We automate routines and integrate advanced models so your systems operate intelligently.",
-                },
-                {
-                  title: "DevOps & Continuous Compliance",
-                  desc: "Your builds are containerized, secured, and version-controlled with zero-downtime rollouts.",
-                },
-                {
-                  title: "Premium Aesthetics",
-                  desc: "UI/UX designed to match global leaders like Stripe and Apple, featuring glassmorphism and smooth motion.",
-                },
-              ].map((item, i) => (
-                <li key={i} className="flex gap-3">
-                  <CheckCircle className="w-5 h-5 text-accent-orange shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-xs font-bold text-white mb-0.5">{item.title}</h4>
-                    <p className="text-[11px] text-foreground/50 leading-relaxed">{item.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
           </div>
+          <Reveal delay={0.1}>
+            <p className="text-white/55 max-w-md text-lg">
+              Products we designed, built and still run. The same team, process and code quality goes into every client project.
+            </p>
+          </Reveal>
+        </div>
 
-          <div className="glass-card p-6 border-white/[0.08] relative overflow-hidden flex flex-col gap-4">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-accent-orange/5 rounded-full filter blur-2xl pointer-events-none" />
-            <h3 className="font-display font-bold text-base text-white border-b border-white/[0.05] pb-2">
-              Partnership Milestones
-            </h3>
-            <div className="flex flex-col gap-4">
-              {[
-                { icon: <TrendingUp className="w-4 h-4 text-accent-orange" />, name: "Agile Sprints", val: "Continuous Delivery" },
-                { icon: <Award className="w-4 h-4 text-accent-purple" />, name: "Quality Assurance", val: "ISO 9001 Compliance" },
-                { icon: <ShieldCheck className="w-4 h-4 text-accent-blue" />, name: "Cyber Audits", val: "Encrypted & Safe" },
-              ].map((m, i) => (
-                <div key={i} className="flex items-center justify-between text-xs py-1">
-                  <div className="flex items-center gap-2 text-foreground/70">
-                    {m.icon}
-                    <span>{m.name}</span>
+        <div className="grid md:grid-cols-2 gap-5">
+          {flagship.map((w, i) => (
+            <Reveal key={w.slug} delay={(i % 2) * 0.1}>
+              <FlagshipCard w={w} />
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Open source */}
+        <div className="grid md:grid-cols-2 gap-5 mt-5">
+          {openSource.map((w, i) => (
+            <Reveal key={w.slug} delay={i * 0.1}>
+              <OpenSourceCard w={w} />
+            </Reveal>
+          ))}
+        </div>
+
+        {/* More we've engineered */}
+        <div className="mt-20">
+          <div className="flex items-end justify-between mb-8">
+            <h3 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">More from the lab</h3>
+            <Link href="/portfolio" className="text-sm text-white/60 hover:text-white inline-flex items-center gap-1">All work <ArrowUpRight className="w-4 h-4" /></Link>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {engineered.map((w, i) => (
+              <Reveal key={w.slug} delay={(i % 3) * 0.07}>
+                <LabCard w={w} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── SERVICES ───────── */}
+      <section className="relative py-24 sm:py-32 border-t border-white/[0.06]">
+        <div className="max-w-7xl mx-auto px-5 md:px-8">
+          <div className="mb-14 max-w-3xl">
+            <Reveal><p className="eyebrow mb-4">What we do · 02</p></Reveal>
+            <h2 className="font-display font-semibold text-5xl sm:text-7xl tracking-[-0.045em] leading-[0.95] text-white">
+              <SplitWords text="One team for" />{" "}
+              <span className="font-serif italic font-normal text-gradient">the whole product.</span>
+            </h2>
+          </div>
+          <ServiceTabs />
+        </div>
+      </section>
+
+      {/* ───────── PROCESS ───────── */}
+      <section className="max-w-7xl mx-auto px-5 md:px-8 py-24 sm:py-32 grid lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32 flex flex-col gap-6">
+            <Reveal><p className="eyebrow">How we work · 03</p></Reveal>
+            <h2 className="font-display font-semibold text-5xl sm:text-6xl tracking-[-0.045em] leading-[0.95] text-white">
+              From first call to <span className="font-serif italic font-normal text-gradient">launch</span> in weeks.
+            </h2>
+            <p className="text-white/55 text-lg max-w-md">
+              No black box. You see the product every week and you always know what is next, what it costs and when it lands.
+            </p>
+            <Link href="#contact" className="btn-ghost w-fit">Start with a free call <ArrowUpRight className="w-4 h-4" /></Link>
+          </div>
+        </div>
+        <div className="lg:col-span-7"><ProcessLine /></div>
+      </section>
+
+      {/* ───────── WHY US ───────── */}
+      <section className="max-w-7xl mx-auto px-5 md:px-8 py-24 sm:py-32 border-t border-white/[0.06]">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <Reveal><p className="eyebrow mb-4">Why ProDevOpz · 04</p></Reveal>
+          <h2 className="font-display font-semibold text-5xl sm:text-6xl tracking-[-0.045em] leading-[0.95] text-white">
+            A product team, <span className="font-serif italic font-normal text-white/50">not a vendor.</span>
+          </h2>
+        </div>
+        <Reveal>
+          <div className="glass-panel overflow-x-auto">
+            <table className="w-full min-w-[560px] text-left">
+              <thead>
+                <tr className="border-b border-white/[0.07]">
+                  <th className="p-5 sm:p-6 font-normal text-white/45 text-sm w-1/2"></th>
+                  <th className="p-5 sm:p-6 text-center">
+                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent-orange/15 border border-accent-orange/30 text-white text-sm font-semibold">
+                      <Sparkles className="w-3.5 h-3.5 text-accent-orange" /> ProDevOpz
+                    </span>
+                  </th>
+                  <th className="p-5 sm:p-6 text-center text-sm font-medium text-white/50">Typical agency</th>
+                  <th className="p-5 sm:p-6 text-center text-sm font-medium text-white/50">Freelancer</th>
+                </tr>
+              </thead>
+              <tbody>
+                {compare.map(([label, ...vals]) => (
+                  <tr key={label} className="border-b border-white/[0.05] last:border-0 hover:bg-white/[0.02] transition-colors">
+                    <td className="p-5 sm:p-6 text-white/80">{label}</td>
+                    {vals.map((v, i) => (
+                      <td key={i} className={`p-5 sm:p-6 text-center ${i === 0 ? "bg-accent-orange/[0.04]" : ""}`}>
+                        {v ? (
+                          <Check className={`w-5 h-5 mx-auto ${i === 0 ? "text-accent-orange" : "text-white/50"}`} />
+                        ) : (
+                          <XIcon className="w-5 h-5 mx-auto text-white/20" />
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ───────── TEAM ───────── */}
+      <section className="max-w-7xl mx-auto px-5 md:px-8 py-24 sm:py-32 border-t border-white/[0.06]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <div>
+            <Reveal><p className="eyebrow mb-4">The people · 05</p></Reveal>
+            <h2 className="font-display font-semibold text-5xl sm:text-6xl tracking-[-0.045em] leading-[0.95] text-white">
+              Meet the <span className="font-serif italic font-normal text-gradient">builders.</span>
+            </h2>
+          </div>
+          <Link href="/leadership" className="btn-ghost w-fit">Full leadership <ArrowUpRight className="w-4 h-4" /></Link>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {team.map((t, i) => (
+            <Reveal key={t.name} delay={i * 0.08}>
+              <Link href={t.href} className="group block">
+                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden border border-white/[0.08] bg-white/[0.02]">
+                  <Image
+                    src={t.img}
+                    alt={`${t.name}, ${t.role} of ProDevOpz`}
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-top grayscale-[60%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+                  <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5">
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-accent-orange">{t.role}</p>
+                    <p className="font-display text-lg sm:text-xl font-semibold text-white mt-1">{t.name}</p>
+                    <p className="text-xs text-white/50 mt-0.5 hidden sm:block">{t.note}</p>
                   </div>
-                  <span className="font-semibold text-white">{m.val}</span>
+                  <span className="absolute top-3 right-3 w-9 h-9 rounded-full grid place-items-center bg-white text-black opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
                 </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────── ESTIMATOR ───────── */}
+      <section className="max-w-7xl mx-auto px-5 md:px-8 py-24 sm:py-32 border-t border-white/[0.06]">
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <Reveal><p className="eyebrow mb-4">Budget · 06</p></Reveal>
+          <h2 className="font-display font-semibold text-5xl sm:text-6xl tracking-[-0.045em] leading-[0.95] text-white">
+            Price it in <span className="font-serif italic font-normal text-gradient">60 seconds.</span>
+          </h2>
+          <p className="text-white/55 text-lg mt-5">Pick your platform and features for an instant ballpark. The final quote is fixed and written.</p>
+        </div>
+        <Reveal><ProjectEstimator /></Reveal>
+      </section>
+
+      {/* ───────── FAQ ───────── */}
+      <section className="max-w-7xl mx-auto px-5 md:px-8 py-24 sm:py-32 grid lg:grid-cols-12 gap-12 border-t border-white/[0.06]">
+        <div className="lg:col-span-4">
+          <Reveal><p className="eyebrow mb-4">Questions · 07</p></Reveal>
+          <h2 className="font-display font-semibold text-5xl tracking-[-0.045em] leading-[0.95] text-white">
+            Straight <span className="font-serif italic font-normal text-white/50">answers.</span>
+          </h2>
+          <p className="text-white/55 mt-5">Something else on your mind? <a href="mailto:contactprodevopz@gmail.com" className="text-white underline decoration-accent-orange underline-offset-4">Email us</a>.</p>
+        </div>
+        <div className="lg:col-span-8"><Faq items={faqs} /></div>
+      </section>
+
+      {/* ───────── CONTACT / CTA ───────── */}
+      <section id="contact" className="relative max-w-7xl mx-auto px-5 md:px-8 py-24 sm:py-32 scroll-mt-24">
+        <div className="absolute inset-x-10 top-20 bottom-20 rounded-[48px] bg-gradient-to-br from-accent-orange/25 via-accent-purple/15 to-transparent blur-3xl pointer-events-none" />
+        <div className="relative grid lg:grid-cols-2 gap-12 items-center">
+          <div className="flex flex-col gap-7">
+            <Reveal><p className="eyebrow">Start a project · 08</p></Reveal>
+            <h2 className="font-display font-semibold text-6xl sm:text-8xl tracking-[-0.05em] leading-[0.9] text-white">
+              <SplitWords text="Have an idea?" />
+              <br />
+              <span className="font-serif italic font-normal text-gradient">Let&apos;s ship it.</span>
+            </h2>
+            <p className="text-white/60 text-lg max-w-md">
+              Tell us what you are building. You get a reply within one business day and a free 30-minute call with a founder.
+            </p>
+            <div className="flex flex-col gap-3">
+              {["Free scoping call, no obligation", "Fixed written quote in 72 hours", "NDA on request"].map((x) => (
+                <span key={x} className="flex items-center gap-3 text-white/80">
+                  <span className="w-6 h-6 rounded-full grid place-items-center bg-accent-orange/15 text-accent-orange"><Check className="w-3.5 h-3.5" /></span>
+                  {x}
+                </span>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Call To Action */}
-      <section className="px-4 md:px-8 max-w-7xl mx-auto w-full mb-12">
-        <div className="glass-panel border-white/[0.06] p-8 sm:p-12 text-center flex flex-col items-center gap-6 relative overflow-hidden bg-gradient-to-br from-accent-orange/5 via-accent-purple/5 to-accent-blue/5">
-          <h2 className="font-display font-black text-3xl sm:text-5xl text-white">
-            Ready to Build Your Digital Product?
-          </h2>
-          <p className="text-xs sm:text-sm text-foreground/60 max-w-lg leading-relaxed">
-            Collaborate with our team of senior engineers and designers to launch your custom software with luxury UI, speed, and AI capabilities.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 mt-2">
-            <a
-              href="mailto:contactprodevopz@gmail.com?subject=Build Inquiry"
-              className="px-6 py-3 rounded-full bg-white text-black font-bold text-xs hover:bg-white/95 transition-colors shadow-lg"
-            >
-              Schedule Consultation
+            <a href="mailto:contactprodevopz@gmail.com" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors w-fit">
+              <Mail className="w-4 h-4" /> contactprodevopz@gmail.com
             </a>
-            <Link
-              href="/portfolio"
-              className="px-6 py-3 rounded-full border border-white/10 hover:bg-white/5 font-bold text-xs transition-all text-white"
-            >
-              View Our Work
-            </Link>
           </div>
+          <Reveal delay={0.15}><ContactCard /></Reveal>
         </div>
       </section>
     </div>

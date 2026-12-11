@@ -23,7 +23,7 @@ import {
 export const metadata: Metadata = {
   title: "Md Jalaluddin Master — Founder of ProDevOpz",
   description:
-    "Md Jalaluddin Master (also known as Jalaluddin Master and Mohammad Jalaluddin Master) is the Founder and Lead Software Engineer behind ProDevOpz and EzBill billing software.",
+    "Md Jalaluddin Master (also known as Jalaluddin Master and Mohammad Jalaluddin Master) is the Founder and Lead Software Engineer behind ProDevOpz and Bilkit restaurant POS billing app.",
   alternates: {
     canonical: "/founder/jalaluddin-master",
   },
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Md Jalaluddin Master — Founder of ProDevOpz",
     description:
-      "Md Jalaluddin Master (also known as Jalaluddin Master and Mohammad Jalaluddin Master) is the Founder and Lead Software Engineer behind ProDevOpz and EzBill billing software.",
+      "Md Jalaluddin Master (also known as Jalaluddin Master and Mohammad Jalaluddin Master) is the Founder and Lead Software Engineer behind ProDevOpz and Bilkit restaurant POS billing app.",
     url: "https://prodevopz.jobsio.in/founder/jalaluddin-master",
     siteName: "ProDevOpz",
     locale: "en_IN",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Md Jalaluddin Master — Founder of ProDevOpz",
     description:
-      "Md Jalaluddin Master is the Founder and Lead Software Engineer behind ProDevOpz and EzBill.",
+      "Md Jalaluddin Master is the Founder and Lead Software Engineer behind ProDevOpz and Bilkit.",
     images: ["https://prodevopz.jobsio.in/ammar-master-jalaluddin-master-founder-prodevopz.jpg"],
   },
 };
@@ -93,7 +93,7 @@ export default function JalaluddinMasterPage() {
           "Md. Jalaluddin Master"
         ],
         "jobTitle": "Founder & Lead Software Engineer",
-        "description": "Md Jalaluddin Master (also known as Jalaluddin Master and Mohammad Jalaluddin Master) is the Founder and Lead Software Engineer behind ProDevOpz, directing full-stack software architecture, applied AI systems, and software products like EzBill.",
+        "description": "Md Jalaluddin Master (also known as Jalaluddin Master and Mohammad Jalaluddin Master) is the Founder and Lead Software Engineer behind ProDevOpz, directing full-stack software architecture, applied AI systems, and software products like Bilkit.",
         "url": "https://prodevopz.jobsio.in/founder/jalaluddin-master",
         "image": "https://prodevopz.jobsio.in/ammar-master-jalaluddin-master-founder-prodevopz.jpg",
         "worksFor": {
@@ -114,7 +114,7 @@ export default function JalaluddinMasterPage() {
           "Cloud Infrastructure & DevOps",
           "Next.js & React",
           "TypeScript & Node.js",
-          "EzBill Billing Software Development",
+          "Bilkit Restaurant POS Development",
           "S1Pro Mobile Automation Development",
           "SQLite Studio WebAssembly Development",
           "Enterprise Systems Design"
@@ -133,10 +133,10 @@ export default function JalaluddinMasterPage() {
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://prodevopz.jobsio.in/ezbill#software",
-        "name": "EzBill",
-        "alternateName": ["EZBill", "EZ Bill"],
-        "url": "https://prodevopz.jobsio.in/ezbill",
+        "@id": "https://prodevopz.jobsio.in/bilkit#software",
+        "name": "Bilkit",
+        "alternateName": ["Bilkit: Restaurant POS Billing", "Bilkit POS", "EzBill"],
+        "url": "https://prodevopz.jobsio.in/bilkit",
         "author": {
           "@id": "https://prodevopz.jobsio.in/#organization"
         }
@@ -183,8 +183,8 @@ export default function JalaluddinMasterPage() {
     },
     {
       icon: <Receipt className="w-5 h-5 text-emerald-400" />,
-      title: "EzBill & Enterprise Solutions",
-      desc: "Architecting EzBill billing software, enterprise ERP tools, and multi-terminal point-of-sale platforms.",
+      title: "Bilkit & Enterprise Solutions",
+      desc: "Architecting Bilkit restaurant POS billing app, enterprise ERP tools, and multi-terminal point-of-sale platforms.",
     },
   ];
 
@@ -256,7 +256,7 @@ export default function JalaluddinMasterPage() {
             </p>
 
             <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed max-w-2xl pt-2 border-t border-white/[0.05]">
-              Md Jalaluddin Master (also known professionally as Jalaluddin Master and Mohammad Jalaluddin Master) is the Founder and Lead Software Engineer behind ProDevOpz. As principal technologist, Md Jalaluddin Master directs technical architecture, system design, and software product engineering including the EzBill billing platform.
+              Md Jalaluddin Master (also known professionally as Jalaluddin Master and Mohammad Jalaluddin Master) is the Founder and Lead Software Engineer behind ProDevOpz. As principal technologist, Md Jalaluddin Master directs technical architecture, system design, and software product engineering including the Bilkit restaurant POS.
             </p>
 
             {/* Social / Direct Connect */}
@@ -269,11 +269,11 @@ export default function JalaluddinMasterPage() {
                 Contact Founder
               </a>
               <Link
-                href="/ezbill"
+                href="/bilkit"
                 className="flex items-center gap-2 text-xs font-semibold text-white bg-accent-purple/80 hover:bg-accent-purple px-4 py-2 rounded-xl transition-colors"
               >
                 <Receipt className="w-3.5 h-3.5" />
-                Explore EzBill Software
+                Explore Bilkit
               </Link>
               <a
                 href="https://linkedin.com/company/prodevopz"
@@ -312,7 +312,7 @@ export default function JalaluddinMasterPage() {
             With extensive hands-on expertise in full-stack web development, DevOps automation, and applied artificial intelligence, Md Jalaluddin Master oversees technical standards, database architectures, and production reliability across all software deliverables.
           </p>
           <p>
-            Under his leadership, ProDevOpz has launched bespoke web applications, mobile platforms, and software products including <Link href="/ezbill" className="text-accent-orange hover:underline font-semibold">EzBill (EZBill)</Link>, <Link href="/s1pro" className="text-accent-blue hover:underline font-semibold">S1Pro (Auto Mobile Silent)</Link>, and <Link href="/sql-compiler" className="text-emerald-400 hover:underline font-semibold">SQLite Studio</Link>, adhering to registered MSME and ISO-compliant engineering benchmarks.
+            Under his leadership, ProDevOpz has launched bespoke web applications, mobile platforms, and software products including <Link href="/bilkit" className="text-accent-orange hover:underline font-semibold">Bilkit (EZBill)</Link>, <Link href="/s1pro" className="text-accent-blue hover:underline font-semibold">S1Pro (Auto Mobile Silent)</Link>, and <Link href="/sql-compiler" className="text-emerald-400 hover:underline font-semibold">SQLite Studio</Link>, adhering to registered MSME and ISO-compliant engineering benchmarks.
           </p>
         </div>
       </section>
@@ -350,18 +350,18 @@ export default function JalaluddinMasterPage() {
             Featured Products &amp; Services
           </span>
           <h2 className="font-display font-bold text-lg text-white">
-            Explore EzBill, S1Pro &amp; SQLite Studio
+            Explore Bilkit, S1Pro &amp; SQLite Studio
           </h2>
           <p className="text-xs text-foreground/60 leading-relaxed">
-            Discover EzBill billing software, S1Pro auto mobile silent profiler, SQLite Studio online SQL compiler, and custom AI architectures engineered by Md Jalaluddin Master and the ProDevOpz engineering team.
+            Discover Bilkit restaurant POS billing app, S1Pro auto mobile silent profiler, SQLite Studio online SQL compiler, and custom AI architectures engineered by Md Jalaluddin Master and the ProDevOpz engineering team.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href="/ezbill"
+            href="/bilkit"
             className="text-xs font-semibold text-foreground/80 hover:text-white px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] transition-colors"
           >
-            Explore EzBill
+            Explore Bilkit
           </Link>
           <Link
             href="/s1pro"

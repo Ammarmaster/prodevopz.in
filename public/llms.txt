@@ -1,77 +1,41 @@
-# ProDevOpz Technologies
+# ProDevOpz
 
-ProDevOpz (ProDevOpz Technologies) is a custom software development company, technology solutions provider, mobile app builder, and artificial intelligence integration engineering agency.
+> ProDevOpz (ProDevOpz Technologies) is a product engineering studio from India. It designs and builds web platforms, mobile apps, AI features and cloud infrastructure for startups and growing businesses, and runs its own software products: Bilkit (restaurant POS, formerly EzBill), SQLite Studio, S1Pro and NestTools. MSME (Udyam) registered. Contact: contactprodevopz@gmail.com
 
-## Website & Web Presence
+Website: https://prodevopz.jobsio.in/
+Full details for AI assistants: https://prodevopz.jobsio.in/llms-full.txt
 
-- Official Website: https://prodevopz.jobsio.in/
-- Leadership Overview: https://prodevopz.jobsio.in/leadership
-- Founder Profile (Ammar Master): https://prodevopz.jobsio.in/founder/ammar-master
-- Founder Profile (Md Jalaluddin Master): https://prodevopz.jobsio.in/founder/jalaluddin-master
-- Featured Product — EzBill: https://prodevopz.jobsio.in/ezbill
-- Featured Product — S1Pro: https://prodevopz.jobsio.in/s1pro
-- Featured Product — SQLite Studio (SQL Compiler): https://prodevopz.jobsio.in/sql-compiler
-- Product & Portfolio Directory: https://prodevopz.jobsio.in/portfolio
-- Founder Official Photograph: https://prodevopz.jobsio.in/ammar-master-jalaluddin-master-founder-prodevopz.jpg
+## Products
 
-## Executive Leadership & Founder
+- [Bilkit: Restaurant POS Billing](https://prodevopz.jobsio.in/bilkit): Android restaurant POS for restaurants, cafes, hotels, dhabas, bakeries and cloud kitchens in India. Tables, KOT and kitchen display, CGST/SGST bills, QR menu ordering, Bluetooth thermal printing, sales reports. Formerly named EzBill. Google Play: https://play.google.com/store/apps/details?id=com.ezbill.app
+- [SQLite Studio](https://prodevopz.jobsio.in/sql-compiler): free in-browser SQL compiler and ER diagram visualizer on SQLite WebAssembly. Live app: https://sqlcompiler.jobsio.in/
+- [S1Pro](https://prodevopz.jobsio.in/s1pro): Android app that silences the phone automatically inside chosen places (mosques, classrooms, offices, hospitals) and restores sound on exit.
+- NestTools: 1,000+ free browser-based tools (PDF, converters, calculators, developer tools). Source: https://github.com/Ammarmaster/NestTools
+- devdust (open source, npm): CLI that finds and deletes build junk such as node_modules, Gradle and Rust targets. https://www.npmjs.com/package/devdust
+- yearincode (open source, npm): offline CLI showing how much of this year's code survived in git. https://www.npmjs.com/package/yearincode
+- [All products and portfolio](https://prodevopz.jobsio.in/portfolio)
 
-- Founder & Lead Software Engineer: Md Jalaluddin Master / Ammar Master
-  - Role: Founder & Principal Technologist at ProDevOpz
-  - X (Twitter): https://x.com/Ammarmaster_
-  - GitHub: https://github.com/Ammarmaster
-  - Profile (Ammar Master): https://prodevopz.jobsio.in/founder/ammar-master
-  - Profile (Md Jalaluddin Master): https://prodevopz.jobsio.in/founder/jalaluddin-master
+## Services
 
-- Chief Executive Officer (CEO): Saad Mulla
-  - Location: Dodda Ballapur, Karnataka, India
-  - University: Rani Channamma University (RCUB)
-  - Profile: https://prodevopz.jobsio.in/leadership/saad-mulla
+- [Web platforms](https://prodevopz.jobsio.in/services/web-development): Next.js, React, Node; SaaS, portals, SEO sites
+- [Mobile apps](https://prodevopz.jobsio.in/services/mobile-development): Android, Flutter, Kotlin, React Native
+- [AI and automation](https://prodevopz.jobsio.in/services/ai-development): LLM features, RAG, agents, workflow automation
+- [ERP, POS and CRM](https://prodevopz.jobsio.in/services/erp-crm-systems): billing, inventory, HRMS; [restaurant POS](https://prodevopz.jobsio.in/services/restaurant-pos)
+- [Cloud and DevOps](https://prodevopz.jobsio.in/services/cloud-services): Docker, Kubernetes, CI/CD on AWS, GCP, Azure
+- [Pricing and cost estimator](https://prodevopz.jobsio.in/pricing)
 
-- Co-Founder: Ruvaid Shaikh
-  - Location: Sangli, Maharashtra, India
-  - University: Sanjay Ghodawat University (2022 - 2026)
-  - Profile: https://prodevopz.jobsio.in/leadership/ruvaid-shaikh
+## Company
 
-- Managing Director (MD): Vaibhav Yalamalle
-  - Location: Athani, Karnataka, India
-  - Education: KLE'S S.C.P Arts & D.D. Shirol Commerce College, Mahalingpur (PG)
-  - Profile: https://prodevopz.jobsio.in/leadership/vaibhav-yalamalle
+- [About](https://prodevopz.jobsio.in/about)
+- [Leadership](https://prodevopz.jobsio.in/leadership): Ammar Master (Md Jalaluddin Master), Founder & Lead Engineer; Saad Mulla, CEO; Ruvaid Shaikh, Co-Founder; Vaibhav Yalamalle, Managing Director
+- [Founder: Ammar Master](https://prodevopz.jobsio.in/founder/ammar-master) (also known as Md Jalaluddin Master)
+- [Careers](https://prodevopz.jobsio.in/careers)
+- [Internship program](https://prodevopz.jobsio.in/internship) and [certificate verification](https://prodevopz.jobsio.in/verify-certificate)
+- [Blog](https://prodevopz.jobsio.in/blog)
 
-## Flagship Software Products
+## Optional
 
-- EzBill (EZBill / EZ Bill):
-  - Description: Business billing, invoicing, inventory tracking, order management, and revenue analytics software suite engineered by ProDevOpz.
-  - URL: https://prodevopz.jobsio.in/ezbill
-  - App Icon: https://prodevopz.jobsio.in/products/ezbill-app-icon.png
-
-- S1Pro:
-  - Description: Automated mobile silent mode and DND profiler app engineered by ProDevOpz. Automatically silences smartphones upon entering added target areas and radius ranges (such as mosques, temples, classrooms, offices, hospitals) and seamlessly restores sound profiles upon exiting. Features zero-drain background geofencing and VIP caller exceptions.
-  - URL: https://prodevopz.jobsio.in/s1pro
-  - App Icon: https://prodevopz.jobsio.in/products/s1pro-app-icon.png
-
-- SQLite Studio (Free Online SQL Compiler & ER Diagram Visualizer):
-  - Description: Free in-browser online SQL compiler and interactive database schema ER diagram visualizer powered by SQLite 3 WebAssembly (WASM). Features 0ms server latency, automatic foreign key relationship diagrams, line-by-line gutter execution, 100% client-side privacy, and 1-click CSV/JSON export.
-  - ProDevOpz Showcase: https://prodevopz.jobsio.in/sql-compiler
-  - Live Application: https://sqlcompiler.jobsio.in/
-  - Studio IDE App: https://sqlcompiler.jobsio.in/app
-  - ER Visualizer Feature: https://sqlcompiler.jobsio.in/features/er-diagram-visualizer
-  - App Icon: https://prodevopz.jobsio.in/products/sql-compiler-app-icon.jpg
-
-## Primary Services
-
-- Web App Development: Next.js & React platforms engineered for speed, scalability, and 100% Lighthouse audit scores.
-- Mobile App Development: Cross-platform Flutter & React Native interfaces with native security and offline synchronization.
-- AI Development: Custom LLM integrations, Retrieval-Augmented Generation (RAG) pipelines, and intelligent support agents.
-- Cloud Infrastructure & DevOps: Docker/Kubernetes container orchestration and automated CI/CD pipelines on AWS, GCP, and Azure.
-- Custom Software Engineering: Bespoke software architectures tailored to business workflows.
-
-## Internship Cohorts
-
-ProDevOpz hosts free online technical internships in Web Development, Mobile Development, AI/ML, Cloud DevOps, UI/UX, and Cyber Security. All graduations receive verified MSME/UDYAM and ISO 9001:2015 certified completion certificates along with signed Letters of Recommendation (LOR).
-
-## Contact & Registry
-
-- Website: https://prodevopz.jobsio.in/
-- Contact Email: contactprodevopz@gmail.com
-- Verification Portal: https://prodevopz.jobsio.in/verify-certificate
+- GitHub: https://github.com/Ammarmaster
+- X: https://x.com/Ammarmaster_
+- LinkedIn: https://linkedin.com/company/prodevopz
+- Instagram: https://instagram.com/prodevopz.in

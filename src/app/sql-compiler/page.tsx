@@ -589,8 +589,8 @@ export default function SqlCompilerPage() {
       <footer className="pt-8 border-t border-white/[0.05] flex flex-wrap items-center justify-between gap-4 text-xs">
         <div className="flex items-center gap-3 text-foreground/60">
           <span>Other ProDevOpz Products:</span>
-          <Link href="/ezbill" className="text-accent-orange hover:underline">
-            EzBill Software
+          <Link href="/bilkit" className="text-accent-orange hover:underline">
+            Bilkit POS
           </Link>
           <span>&bull;</span>
           <Link href="/s1pro" className="text-accent-blue hover:underline">

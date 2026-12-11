@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Calendar, User, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { ogImage } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -22,16 +23,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!blog) {
     return {
-      title: "Blog Article | ProDevOpz",
+      title: "Blog Article",
       description: "Read tech insights from ProDevOpz engineers.",
     };
   }
 
   return {
-    title: `${blog.title} | ProDevOpz Blog`,
+    title: `${blog.title} · Blog`,
     description: blog.content.substring(0, 150) || "ProDevOpz engineering publications.",
     keywords: [blog.category, "prodevopz blog", "software development", "tech article"],
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
+      images: [ogImage(blog.title, "ProDevOpz Blog")],
       title: blog.title,
       description: blog.content.substring(0, 150) || "ProDevOpz publications.",
       url: `https://prodevopz.jobsio.in/blog/${slug}`,

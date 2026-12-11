@@ -20,6 +20,11 @@ import {
 } from "lucide-react";
 
 import GraduationCheckout from "@/components/GraduationCheckout";
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
+
+// Private page: personal documents / accounts stay out of search engines.
+export const metadata: Metadata = { title: "Intern Dashboard", ...noIndex };
 
 interface Props {
   searchParams: Promise<{ studentId?: string }>;

@@ -1,6 +1,11 @@
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
 import PrintButton from "@/components/PrintButton";
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
+
+// Private page: personal documents / accounts stay out of search engines.
+export const metadata: Metadata = { title: "Internship Offer Letter", ...noIndex };
 
 interface Props {
   searchParams: Promise<{ studentId?: string }>;

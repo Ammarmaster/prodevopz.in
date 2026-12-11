@@ -19,14 +19,14 @@ import {
 export const metadata: Metadata = {
   title: "Ammar Master (Jalaluddin Master) — Founder of ProDevOpz",
   description:
-    "Ammar Master, also known as Jalaluddin Master, is the Founder and Software Engineer behind ProDevOpz and EzBill billing software.",
+    "Ammar Master, also known as Jalaluddin Master, is the Founder and Software Engineer behind ProDevOpz and Bilkit restaurant POS billing app.",
   alternates: {
     canonical: "/founder/ammar-master",
   },
   openGraph: {
     title: "Ammar Master (Jalaluddin Master) — Founder of ProDevOpz",
     description:
-      "Ammar Master, also known as Jalaluddin Master, is the Founder and Software Engineer behind ProDevOpz and EzBill billing software.",
+      "Ammar Master, also known as Jalaluddin Master, is the Founder and Software Engineer behind ProDevOpz and Bilkit restaurant POS billing app.",
     url: "https://prodevopz.jobsio.in/founder/ammar-master",
     siteName: "ProDevOpz",
     locale: "en_IN",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ammar Master (Jalaluddin Master) — Founder of ProDevOpz",
     description:
-      "Ammar Master, also known as Jalaluddin Master, is the Founder and Software Engineer behind ProDevOpz and EzBill.",
+      "Ammar Master, also known as Jalaluddin Master, is the Founder and Software Engineer behind ProDevOpz and Bilkit.",
     images: ["https://prodevopz.jobsio.in/ammar-master-jalaluddin-master-founder-prodevopz.jpg"],
   },
 };
@@ -74,7 +74,7 @@ export default function FounderPage() {
         "name": "Ammar Master",
         "alternateName": ["Jalaluddin Master", "Md Jalaluddin Master"],
         "jobTitle": "Founder & Software Engineer",
-        "description": "Ammar Master (also known as Jalaluddin Master) is the Founder and Software Engineer behind ProDevOpz, leading software engineering, cloud systems, and software products like EzBill.",
+        "description": "Ammar Master (also known as Jalaluddin Master) is the Founder and Software Engineer behind ProDevOpz, leading software engineering, cloud systems, and software products like Bilkit.",
         "url": "https://prodevopz.jobsio.in/founder/ammar-master",
         "image": "https://prodevopz.jobsio.in/ammar-master-jalaluddin-master-founder-prodevopz.jpg",
         "worksFor": {
@@ -95,7 +95,7 @@ export default function FounderPage() {
           "Cloud Infrastructure & DevOps",
           "Next.js & React",
           "TypeScript",
-          "EzBill Billing Software Development"
+          "Bilkit Restaurant POS Development"
         ]
       },
       {
@@ -111,10 +111,10 @@ export default function FounderPage() {
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://prodevopz.jobsio.in/ezbill#software",
-        "name": "EzBill",
-        "alternateName": ["EZBill", "EZ Bill"],
-        "url": "https://prodevopz.jobsio.in/ezbill",
+        "@id": "https://prodevopz.jobsio.in/bilkit#software",
+        "name": "Bilkit",
+        "alternateName": ["Bilkit: Restaurant POS Billing", "Bilkit POS", "EzBill"],
+        "url": "https://prodevopz.jobsio.in/bilkit",
         "author": {
           "@id": "https://prodevopz.jobsio.in/#organization"
         }
@@ -140,8 +140,8 @@ export default function FounderPage() {
     },
     {
       icon: <Receipt className="w-5 h-5 text-emerald-400" />,
-      title: "EzBill & Enterprise Solutions",
-      desc: "Designing and developing EzBill billing software, enterprise resource planning (ERP), and multi-terminal point-of-sale systems.",
+      title: "Bilkit & Enterprise Solutions",
+      desc: "Designing and developing Bilkit restaurant POS billing app, enterprise resource planning (ERP), and multi-terminal point-of-sale systems.",
     },
   ];
 
@@ -213,7 +213,7 @@ export default function FounderPage() {
             </p>
 
             <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed max-w-2xl pt-2 border-t border-white/[0.05]">
-              Ammar Master (also known as Jalaluddin Master) is the Founder and Software Engineer behind ProDevOpz. As principal technologist, Ammar leads the design, technical architecture, and implementation of high-performance software, AI systems, cloud infrastructure, and software products like EzBill across ProDevOpz digital systems.
+              Ammar Master (also known as Jalaluddin Master) is the Founder and Software Engineer behind ProDevOpz. As principal technologist, Ammar leads the design, technical architecture, and implementation of high-performance software, AI systems, cloud infrastructure, and software products like Bilkit across ProDevOpz digital systems.
             </p>
 
             {/* Social / Direct Connect */}
@@ -226,11 +226,11 @@ export default function FounderPage() {
                 Contact Founder
               </a>
               <Link
-                href="/ezbill"
+                href="/bilkit"
                 className="flex items-center gap-2 text-xs font-semibold text-white bg-accent-purple/80 hover:bg-accent-purple px-4 py-2 rounded-xl transition-colors"
               >
                 <Receipt className="w-3.5 h-3.5" />
-                Explore EzBill Software
+                Explore Bilkit
               </Link>
               <a
                 href="https://github.com/Ammarmaster"
@@ -273,7 +273,7 @@ export default function FounderPage() {
             With extensive experience across full-stack engineering, DevOps, and applied artificial intelligence, Ammar guides the technical direction of ProDevOpz. His work emphasizes clean code, robust database architectures, 100% Lighthouse performance standards, and secure, containerized deployments.
           </p>
           <p>
-            Under his leadership, ProDevOpz has developed custom software platforms, mobile applications, and software products including <Link href="/ezbill" className="text-accent-orange hover:underline font-semibold">EzBill (EZBill)</Link>, while maintaining registered MSME and ISO-compliant engineering processes.
+            Under his leadership, ProDevOpz has developed custom software platforms, mobile applications, and software products including <Link href="/bilkit" className="text-accent-orange hover:underline font-semibold">Bilkit (EZBill)</Link>, while maintaining registered MSME and ISO-compliant engineering processes.
           </p>
         </div>
       </section>
@@ -304,25 +304,25 @@ export default function FounderPage() {
         </div>
       </section>
 
-      {/* Relationship with ProDevOpz & EzBill */}
+      {/* Relationship with ProDevOpz & Bilkit */}
       <section className="glass-panel border-white/[0.06] p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <div className="flex flex-col gap-2 max-w-xl">
           <span className="text-[10px] font-bold text-accent-orange uppercase tracking-wider">
             Featured Products &amp; Services
           </span>
           <h2 className="font-display font-bold text-lg text-white">
-            Explore EzBill &amp; ProDevOpz Solutions
+            Explore Bilkit &amp; ProDevOpz Solutions
           </h2>
           <p className="text-xs text-foreground/60 leading-relaxed">
-            Discover EzBill billing software, custom web applications, and AI architectures engineered by Ammar Master and the ProDevOpz team.
+            Discover Bilkit restaurant POS billing app, custom web applications, and AI architectures engineered by Ammar Master and the ProDevOpz team.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Link
-            href="/ezbill"
+            href="/bilkit"
             className="text-xs font-semibold text-foreground/80 hover:text-white px-4 py-2.5 rounded-xl border border-white/10 bg-white/[0.02] hover:bg-white/[0.06] transition-colors"
           >
-            Explore EzBill
+            Explore Bilkit
           </Link>
           <Link
             href="/"
