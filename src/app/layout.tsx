@@ -53,7 +53,8 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   verification: {
-    google: "cPtP_zDyyYBryhpHiTEuNMxlYvTjaKErYo9cMyyPLI4",
+    // Google Search Console: one token per verified property
+    google: ["cPtP_zDyyYBryhpHiTEuNMxlYvTjaKErYo9cMyyPLI4", "4OVA92NFTg8aWMyzsNIOdC6bOvRQbquRml54tJZyUGo"],
   },
   metadataBase: new URL("https://prodevopz.jobsio.in"),
   alternates: {
